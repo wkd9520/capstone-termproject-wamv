@@ -1,0 +1,9 @@
+slprj/
+*.slxc
+*.asv
+*.autosave
+.omc/
+__pycache__/
++bus_conv_fcns/
+results/
+*.pyc

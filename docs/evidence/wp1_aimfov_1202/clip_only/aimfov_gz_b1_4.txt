@@ -1,0 +1,12 @@
+EXIT=1
+           RL 모드 2 · 게이트 1 (G6 감시 1 · 옆미끄러짐 잡기 1 · 빨강 잃으면 제자리 선회 1) · 도킹 1 (한계 90 s, 감시 0, 다 들어가면 위치제어 1, 시작 WP1) · 실행 500 s · 순간이동 1 · 회피기 1 (옆미끄러짐 잡기 1)
+           속력 ? 탐색 선회 1.5 m/s · 장애물 구간 상한 1.5 m/s
+ERROR: MATLAB error Exit Status: 0x00000001
+## 접촉 (가제보 시각 10 s 묶음, 순간이동 시각: )
+  헤더: ['t_sim', 'a', 'b']
+  접촉 없음
+## 회피 노드
+band.log contacts.csv contacts.log gate.csv pilot.log placard.csv placard.log search_color.csv search_color.log ## 기록 /tmp/p3keep/p6seg_1509
+cp: cannot stat '/tmp/p3keep/holdsnap2_b1_4/hold_m2.png': No such file or directory
+cp: cannot stat '/tmp/p3keep/holdsnap2_b1_4/hold_m3.png': No such file or directory
+cat: '/tmp/p3keep/holdsnap2_b1_4/hold_m*.txt': No such file or directory

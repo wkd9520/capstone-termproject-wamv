@@ -1,0 +1,98 @@
+EXIT=1
+===== 판 1 (베이 1)
+           RL 모드 2 · 게이트 0 (G6 감시 1 · 옆미끄러짐 잡기 1 · 빨강 잃으면 제자리 선회 1) · 도킹 1 (한계 90 s, 감시 1, 다 들어가면 위치제어 1, 시작 WP1) · 실행 900 s · 순간이동 0
+[TP_vrx] VRX 준비 2/2 ? RTF 측정 (10 초)
+     배 위치 (북 -32.14, 동 -1.01) m, RTF = 0.989 → 페이싱
+===== tp_eval ? TP_vrx_wp1dock_b1 (140.0 s, 2801 점) =====
+[모드 전이]
+     0.0 s  Gate          ( 49.9 s)
+    49.9 s  HoldWP1       ( 12.6 s)
+    62.5 s  ToDock        (  0.0 s)
+    62.5 s  Dock          ( 77.5 s)
+  → 순서대로 통과 6 / 6
+  게이트                     +1.03 m  (t = 13.2 s)
+  WP 부표                   +1.09 m  (t = 70.6 s)
+  장애물 진입·종료 게이트          +26.17 m  (t = 41.4 s)
+  WP1  성공 t = 62.4 s (부표 최근접 3.33 m)
+[카메라 색 판정]  (방위 일치 관측으로 색 확정 → 선회 방향)
+  게이트 감시 → LOS 넘김 0 번
+  t = 50.8 s (모드 2) 에 베이 1 확정 성공, 표식 일치 관측 372 회 (ToDock·Dock 중)
+  Dock 모드 77.5 s 중 RL 이 21 % 를 몲 (t = 62.6 s 부터, t = 78.8 s 에 위치제어가 이어받음)
+  충돌 감시 작동  t = 78.8 s, 그때 (예측 포함) 최소 여유 -0.91 m
+  RL 이 몬 동안 최소 여유 (예측 포함) 0.82 m
+[동기 점검]  이동 거리 63.2 m / 속도 적분 61.4 m → k = 1.030  (0.9 ~ 1.08 정상)
+===== 판 2 (베이 2) ? teleported
+           RL 모드 2 · 게이트 0 (G6 감시 1 · 옆미끄러짐 잡기 1 · 빨강 잃으면 제자리 선회 1) · 도킹 1 (한계 90 s, 감시 1, 다 들어가면 위치제어 1, 시작 WP1) · 실행 900 s · 순간이동 0
+[TP_vrx] VRX 준비 2/2 ? RTF 측정 (10 초)
+     배 위치 (북 -32.02, 동 -0.26) m, RTF = 0.987 → 페이싱
+===== tp_eval ? TP_vrx_wp1dock_b2 (140.0 s, 2801 점) =====
+[모드 전이]
+     0.0 s  Gate          ( 48.9 s)
+    48.9 s  HoldWP1       ( 12.5 s)
+    61.5 s  ToDock        (  0.0 s)
+    61.5 s  Dock          ( 38.4 s)
+    99.9 s  DockExit      ( 12.7 s)
+   112.6 s  ToSearch      ( 15.3 s)
+   127.9 s  SearchRed     ( 12.1 s)
+  → 순서대로 통과 6 / 6
+  게이트                     +1.13 m  (t = 11.9 s)
+  WP 부표                   +1.34 m  (t = 53.1 s)
+  장애물 진입·종료 게이트          +25.96 m  (t = 136.6 s)
+  WP1  성공 t = 61.4 s (부표 최근접 3.41 m)
+  t = 99.9 s  선체 중심 (26.06, -0.04), 선수각 -0.1°, 속력 0.01 m/s ? 베이 안 성공 (최소 여유 0.99 m)
+[카메라 색 판정]  (방위 일치 관측으로 색 확정 → 선회 방향)
+  빨강  첫 확정 t = 122.5 s, 관측 352 회, 색 성공, 선회 방향 +1 (선회 구간의 100 % 를 카메라 방향으로)
+  게이트 감시 → LOS 넘김 0 번
+  t = 49.7 s (모드 2) 에 베이 2 확정 성공, 표식 일치 관측 362 회 (ToDock·Dock 중)
+  Dock 모드 38.4 s 중 RL 이 80 % 를 몲 (t = 61.6 s 부터, t = 92.1 s 에 위치제어가 이어받음)
+  충돌 감시 작동  t = 92.1 s, 그때 (예측 포함) 최소 여유 0.98 m
+  RL 이 몬 동안 최소 여유 (예측 포함) 0.61 m
+[동기 점검]  이동 거리 98.4 m / 속도 적분 97.2 m → k = 1.013  (0.9 ~ 1.08 정상)
+===== 판 3 (베이 3) ? teleported
+           RL 모드 2 · 게이트 0 (G6 감시 1 · 옆미끄러짐 잡기 1 · 빨강 잃으면 제자리 선회 1) · 도킹 1 (한계 90 s, 감시 1, 다 들어가면 위치제어 1, 시작 WP1) · 실행 900 s · 순간이동 0
+[TP_vrx] VRX 준비 2/2 ? RTF 측정 (10 초)
+     배 위치 (북 -24.27, 동 0.29) m, RTF = 0.990 → 페이싱
+===== tp_eval ? TP_vrx_wp1dock_b3 (140.0 s, 2801 점) =====
+[모드 전이]
+     0.0 s  Gate          ( 79.6 s)
+    79.6 s  HoldWP1       ( 18.7 s)
+    98.2 s  ToDock        (  0.1 s)
+    98.3 s  Dock          ( 31.3 s)
+   129.6 s  DockExit      ( 10.4 s)
+  → 순서대로 통과 6 / 6
+  게이트                     -0.75 m  (t = 0.0 s)   ← 0.5 m 미만
+  WP 부표                   +0.54 m  (t = 86.0 s)
+  장애물 진입·종료 게이트          +26.21 m  (t = 71.0 s)
+  WP1  성공 t = 98.2 s (부표 최근접 3.45 m)
+  t = 129.6 s  선체 중심 (26.25, 8.72), 선수각 -0.0°, 속력 0.07 m/s ? 베이 안 성공 (최소 여유 0.80 m)
+[카메라 색 판정]  (방위 일치 관측으로 색 확정 → 선회 방향)
+  게이트 감시 → LOS 넘김 0 번
+  t = 80.8 s (모드 2) 에 베이 3 확정 성공, 표식 일치 관측 383 회 (ToDock·Dock 중)
+  Dock 모드 31.2 s 중 RL 이 53 % 를 몲 (t = 98.4 s 부터, t = 114.8 s 에 위치제어가 이어받음)
+  충돌 감시 작동  t = 114.8 s, 그때 (예측 포함) 최소 여유 0.56 m
+  RL 이 몬 동안 최소 여유 (예측 포함) 0.64 m
+[동기 점검]  이동 거리 99.4 m / 속도 적분 97.4 m → k = 1.021  (0.9 ~ 1.08 정상)
+===== 요약
+ERROR: MATLAB error Exit Status: 0x00000001
+## 접촉 (가제보 시각 10 s 묶음, 순간이동 시각: 1796113404.15 1796113594.93 )
+  헤더: ['t_sim', 'a', 'b']
+     180 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/haeyang_dock::link::div1_c  ×957
+     190 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_front_float_collision_2/haeyang_dock::link::div1_c  ×388
+     190 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/haeyang_dock::link::div1_c  ×2490
+     200 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_front_float_collision_2/haeyang_dock::link::div1_c  ×48
+     200 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/haeyang_dock::link::div1_c  ×2495
+     210 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/haeyang_dock::link::div1_c  ×2493
+     220 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/haeyang_dock::link::div1_c  ×2495
+     230 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/haeyang_dock::link::div1_c  ×2496
+     240 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_front_float_collision_2/haeyang_dock::link::div1_c  ×5
+     240 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/haeyang_dock::link::div1_c  ×2480
+     250 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/haeyang_dock::link::div1_c  ×1130
+     470 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_front_float_collision_2/gate4_red::link::collision  ×76
+     470 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__top_base_collision_24/gate4_red::link::collision  ×1239
+     480 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/gate4_red::link::collision  ×136
+     480 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_mid_float_collision_1/gate4_red::link::collision  ×598
+     480 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__top_base_collision_24/gate4_red::link::collision  ×1151
+     490 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/gate4_red::link::collision  ×144
+     490 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_mid_float_collision_1/gate4_red::link::collision  ×1522
+     500 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/gate4_red::link::collision  ×480
+## 기록 /tmp/p3keep/wp1d_1718

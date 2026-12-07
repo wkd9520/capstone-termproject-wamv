@@ -1,0 +1,39 @@
+EXIT=0
+           RL 모드 2 · 게이트 1 (G6 감시 1 · 옆미끄러짐 잡기 1 · 빨강 잃으면 제자리 선회 1) · 도킹 1 (한계 90 s, 감시 0, 다 들어가면 위치제어 1, 시작 WP1) · 실행 500 s · 순간이동 1 · 회피기 1 (옆미끄러짐 잡기 1)
+[TP_vrx] 배를 출발선 으로 순간이동 (약 11 초) ? 끄려면 설정 블록에서
+[TP_vrx] VRX 준비 2/2 ? RTF 측정 (10 초)
+     배 위치 (북 -32.03, 동 -0.04) m, RTF = 0.989 → 페이싱
+===== tp_eval ? TP_vrx_seg1 (560.0 s, 11201 점) =====
+[모드 전이]
+     0.0 s  Gate          ( 57.6 s)
+    57.6 s  HoldWP1       ( 17.9 s)
+    75.4 s  ToDock        (  0.0 s)
+    75.5 s  Dock          ( 36.9 s)
+   112.4 s  DockExit      ( 14.5 s)
+   126.9 s  ToSearch      ( 21.7 s)
+   148.6 s  SearchRed     ( 55.2 s)
+   203.8 s  SearchGreen   ( 56.9 s)
+   260.8 s  SearchYellow  ( 55.0 s)
+   315.7 s  ToWP2         ( 25.8 s)
+   341.6 s  HoldWP2       ( 17.4 s)
+   359.0 s  Avoid         (118.3 s)
+   477.2 s  Finish        ( 82.8 s)
+  WP 부표                   +0.45 m  (t = 63.2 s)   ← 0.5 m 미만
+  장애물 진입·종료 게이트           +1.20 m  (t = 477.8 s)
+  WP2  성공 t = 358.9 s (부표 최근접 3.80 m)
+[장애물 구간]  구간 안 107.4 s, 북 -38.8 ~ -14.3 m (경계 ?46 ~ ?8) ? 성공
+  장애물 최소 여유 +1.68 m (진입·종료 부표, t = 470.4 s)
+  종료 게이트(동 ?70) 통과 t = 476.3 s
+[동기 점검]  이동 거리 408.7 m / 속도 적분 402.0 m → k = 1.017  (0.9 ~ 1.08 정상)
+===== 처음부터 (가제보) =====
+  모드 처음 시각: Gate 0.0 HoldWP1 57.6 ToDock 75.4 Dock 75.5 DockExit 112.4 ToSearch 126.9 SearchRed 148.6 SearchGreen 203.8 SearchYellow 260.8 ToWP2 315.7 HoldWP2 341.6 Avoid 359.0 Finish 477.2
+  WP2 위치유지 358.9 s · 종료 게이트 476.3 s · 경계 1 · 장애물 여유 1.68 m · 회피기 100 % · 끝남 1 · k 1.017
+  게이트 6/6 · WP1 75.3 s · 도킹 1 (베이 3 확정, 여유 0.59 m) · 탐색 [true true true] · 부표 여유 게이트 0.80 / WP 0.45 / 탐색 3.05 / 진입·종료 1.20 m
+## 접촉 (가제보 시각 10 s 묶음, 순간이동 시각: )
+  헤더: ['t_sim', 'a', 'b']
+  접촉 없음
+## 회피 노드
+[INFO] [1796134263.428579707] [tp_obs_avoid]: 회피기 시작 — 여유 1.0 m · 속력 상한 0.8 m/s · 자세 gps · 스캔 /tp/band_scan_level
+[INFO] [1796134735.298903176] [tp_obs_avoid]: 회피기 켜짐
+[INFO] [1796134854.993911317] [tp_obs_avoid]: 회피기 꺼짐 (모드 · 자세 · 스캔)
+avoid.csv avoid_grid.npz avoid.log band.log contacts.csv contacts.log gate.csv pilot.log placard.csv placard.log search_color.csv search_color.log ## 기록 /tmp/p3keep/p6seg_2310

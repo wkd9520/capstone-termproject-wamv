@@ -1,0 +1,33 @@
+EXIT=0
+===== tp_eval ? TP_vrx_seg2 (240.0 s, 4801 점) =====
+[모드 전이]
+     0.0 s  Gate          (  0.1 s)
+     0.1 s  ToWP2         ( 11.7 s)
+    11.7 s  HoldWP2       ( 17.7 s)
+    29.4 s  Avoid         (176.7 s)
+   206.1 s  Finish        ( 33.9 s)
+  WP 부표                   +0.79 m  (t = 31.9 s)
+  장애물 진입·종료 게이트           -0.75 m  (t = 57.2 s)   ← 0.5 m 미만
+  WP2  성공 t = 29.3 s (부표 최근접 3.75 m)
+[장애물 구간]  구간 안 109.9 s, 북 -38.6 ~ -14.3 m (경계 ?46 ~ ?8) ? 성공
+  장애물 최소 여유 +0.24 m (돔, t = 101.4 s)   ← 0.5 m 미만
+  종료 게이트(동 ?70) 통과 t = 205.4 s
+[동기 점검]  이동 거리 151.6 m / 속도 적분 145.0 m → k = 1.045  (0.9 ~ 1.08 정상)
+===== 장애물부터 (가제보) =====
+  모드 처음 시각: Gate 0.0 ToWP2 0.1 HoldWP2 11.7 Avoid 29.4 Finish 206.1
+  WP2 위치유지 29.3 s · 종료 게이트 205.4 s · 경계 1 · 장애물 여유 0.24 m · 끝남 1 · k 1.045
+## 접촉 (가제보 시각 10 s 묶음, 순간이동 시각: )
+  헤더: ['t_sim', 'a', 'b']
+     140 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/obs_gate_in_green::link::collision  ×38
+     150 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/obs_gate_in_green::link::collision  ×731
+     160 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/obs_gate_in_green::link::collision  ×1047
+     160 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__top_base_collision_24/obs_gate_in_green::link::collision  ×778
+     170 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/obs_gate_in_green::link::collision  ×93
+     170 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/obs_gate_in_green::link::collision  ×1338
+     170 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__top_base_collision_24/obs_gate_in_green::link::collision  ×1352
+     200 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/obs_gate_in_green::link::collision  ×262
+## 회피 노드
+[INFO] [1796125307.047650238] [tp_obs_avoid]: 회피기 시작 — 여유 1.0 m · 속력 상한 0.8 m/s · 자세 gps
+[INFO] [1796125446.217663342] [tp_obs_avoid]: 회피기 켜짐
+[INFO] [1796125624.515819468] [tp_obs_avoid]: 회피기 꺼짐 (모드 · 자세 · 스캔)
+avoid.csv avoid_grid.npz avoid.log bag bag.log band.log contacts.csv contacts.log gate.csv pilot.log placard.csv placard.log search_color.csv search_color.log ## 기록 /tmp/p3keep/p6seg_2041

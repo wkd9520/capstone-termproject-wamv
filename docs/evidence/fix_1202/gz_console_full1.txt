@@ -1,0 +1,41 @@
+EXIT=0
+           RL 모드 2 · 게이트 1 (G6 감시 1 · 옆미끄러짐 잡기 1 · 빨강 잃으면 제자리 선회 1) · 도킹 1 (한계 90 s, 감시 0, 다 들어가면 위치제어 1, 시작 WP1) · 실행 500 s · 순간이동 1 · 회피기 1 (옆미끄러짐 잡기 1)
+           속력 ? 탐색 선회 1.5 m/s · 장애물 구간 상한 1.5 m/s
+[TP_vrx] 배를 출발선 으로 순간이동 (약 11 초) ? 끄려면 설정 블록에서
+[TP_vrx] VRX 준비 2/2 ? RTF 측정 (10 초)
+     배 위치 (북 -32.05, 동 -0.06) m, RTF = 0.992 → 페이싱
+===== tp_eval ? TP_vrx_seg1 (560.0 s, 11201 점) =====
+[모드 전이]
+     0.0 s  Gate          ( 57.7 s)
+    57.7 s  HoldWP1       ( 18.5 s)
+    76.2 s  ToDock        (  0.0 s)
+    76.2 s  Dock          ( 36.8 s)
+   113.1 s  DockExit      ( 17.4 s)
+   130.5 s  ToSearch      ( 20.7 s)
+   151.2 s  SearchRed     ( 37.5 s)
+   188.8 s  SearchGreen   ( 38.3 s)
+   227.1 s  SearchYellow  ( 40.1 s)
+   267.2 s  ToWP2         ( 22.2 s)
+   289.4 s  HoldWP2       ( 17.2 s)
+   306.6 s  Avoid         ( 68.4 s)
+   375.0 s  Finish        (185.0 s)
+  WP 부표                   +0.47 m  (t = 63.4 s)   ← 0.5 m 미만
+  장애물 진입·종료 게이트           +1.11 m  (t = 374.6 s)
+  WP2  성공 t = 306.5 s (부표 최근접 3.78 m)
+[장애물 구간]  구간 안 61.5 s, 북 -38.1 ~ -14.5 m (경계 ?46 ~ ?8) ? 성공
+  장애물 최소 여유 +1.12 m (진입·종료 부표, t = 374.5 s)
+  종료 게이트(동 ?70) 통과 t = 374.6 s
+[동기 점검]  이동 거리 423.8 m / 속도 적분 415.6 m → k = 1.020  (0.9 ~ 1.08 정상)
+===== 처음부터 (가제보) =====
+  모드 처음 시각: Gate 0.0 HoldWP1 57.7 ToDock 76.2 Dock 76.2 DockExit 113.1 ToSearch 130.5 SearchRed 151.2 SearchGreen 188.8 SearchYellow 227.1 ToWP2 267.2 HoldWP2 289.4 Avoid 306.6 Finish 375.0
+  WP2 위치유지 306.5 s · 종료 게이트 374.6 s · 경계 1 · 장애물 여유 1.12 m · 회피기 100 % · 끝남 1 · k 1.020
+  게이트 6/6 · WP1 76.1 s · 도킹 1 (베이 3 확정, 여유 0.56 m) · 탐색 [true true true] · 부표 여유 게이트 0.53 / WP 0.47 / 탐색 2.88 / 진입·종료 1.11 m
+## 접촉 (가제보 시각 10 s 묶음, 순간이동 시각: )
+  헤더: ['t_sim', 'a', 'b']
+  접촉 없음
+## 회피 노드
+[INFO] [1796143061.149974210] [tp_obs_avoid]: 회피기 시작 — 여유 1.0 m · 속력 상한 0.8 m/s · 자세 gps · 스캔 /tp/band_scan_level
+[INFO] [1796143172.180681122] [tp_obs_avoid]: 속력 상한 1.50 m/s (Simulink 설정)
+[INFO] [1796143481.301871380] [tp_obs_avoid]: 회피기 켜짐
+[INFO] [1796143550.201406729] [tp_obs_avoid]: 회피기 꺼짐 (모드 · 자세 · 스캔)
+avoid.csv avoid_grid.npz avoid.log band.log contacts.csv contacts.log gate.csv pilot.log placard.csv placard.log search_color.csv search_color.log ## 기록 /tmp/p3keep/p6seg_0137

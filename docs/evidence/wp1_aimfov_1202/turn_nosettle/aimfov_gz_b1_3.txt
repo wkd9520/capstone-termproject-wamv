@@ -1,0 +1,496 @@
+EXIT=127
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23120] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23121] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23122] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23123] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23124] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23125] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23126] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23127] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23128] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23129] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23130] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23131] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23132] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23133] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23134] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23135] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23136] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23137] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23138] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23139] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23140] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23141] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23142] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23143] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23144] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23145] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23146] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23147] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23148] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23149] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23150] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23151] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23152] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23153] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23154] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23155] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23156] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23157] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23158] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23159] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23160] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23161] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23162] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23163] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23164] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23165] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23166] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23167] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23168] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23169] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23170] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23171] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23172] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23173] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23174] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23175] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23176] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23177] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23178] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23179] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23180] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23181] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23182] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23183] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23184] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23185] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23186] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23187] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23188] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23189] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23190] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23191] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23192] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23193] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23194] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23195] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23196] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23197] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23198] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23199] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23200] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23201] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23202] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23203] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23204] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23205] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23206] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23207] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23208] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23209] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23210] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23211] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23212] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23213] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23214] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23215] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23216] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23217] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23218] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23219] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23220] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23221] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23222] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23223] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23224] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23225] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23226] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23227] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23228] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23229] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23230] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23231] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23232] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23233] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23234] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23235] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23236] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23237] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23238] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23239] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23240] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23241] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23242] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23243] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23244] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23245] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23246] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23247] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23248] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23249] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23250] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23251] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23252] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23253] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23254] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23255] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23256] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23257] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23258] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23259] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23260] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23261] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23262] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23263] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23264] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23265] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23266] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23267] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23268] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23269] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23270] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23271] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23272] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23273] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23274] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23275] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23276] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23277] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23278] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23279] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23280] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23281] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23282] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23283] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23284] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23285] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23286] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23287] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23288] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23289] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23290] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23291] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23292] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23293] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23294] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23295] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23296] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23297] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23298] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23299] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23300] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23301] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23302] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23303] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23304] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23305] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23306] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23307] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23308] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23309] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23310] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23311] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23312] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23313] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23314] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23315] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23316] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23317] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23318] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23319] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23320] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23321] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23322] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23323] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23324] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23325] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23326] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23327] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23328] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23329] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23330] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23331] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23332] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23333] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23334] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23335] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23336] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23337] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23338] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23339] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23340] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23341] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23342] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23343] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23344] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23345] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23346] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23347] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23348] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23349] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23350] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23351] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23352] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23353] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23354] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23355] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23356] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23357] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23358] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23359] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23360] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23361] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23362] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23363] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23364] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23365] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23366] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23367] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23368] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23369] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23370] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23371] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23372] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23373] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23374] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23375] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23376] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23377] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23378] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23379] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23380] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23381] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23382] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23383] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23384] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23385] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23386] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23387] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23388] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23389] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23390] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23391] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23392] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23393] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23394] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23395] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23396] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23397] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23398] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23399] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23400] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23401] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23402] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23403] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23404] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23405] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23406] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23407] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23408] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23409] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23410] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23411] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23412] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23413] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23414] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23415] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23416] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23417] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23418] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23419] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23420] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23421] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23422] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23423] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23424] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23425] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23426] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23427] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23428] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23429] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23430] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23431] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23432] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23433] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23434] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23435] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23436] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23437] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23438] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23439] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23440] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23441] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23442] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23443] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23444] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23445] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23446] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23447] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23448] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23449] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23450] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23451] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23452] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23453] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23454] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23455] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23456] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23457] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23458] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23459] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23460] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23461] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23462] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23463] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23464] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23465] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23466] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23467] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23468] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23469] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23470] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23471] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23472] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23473] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23474] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23475] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23476] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23477] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23478] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23479] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23480] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23481] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23482] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23483] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23484] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23485] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23486] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23487] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23488] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23489] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23490] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23491] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23492] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23493] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23494] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23495] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23496] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23497] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23498] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23499] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23500] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23501] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23502] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23503] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23504] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23505] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23506] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23507] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23508] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23509] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23510] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23511] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23512] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23513] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23514] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23515] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23516] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23517] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 23518] 
+## 접촉 (가제보 시각 10 s 묶음, 순간이동 시각: )
+  헤더: ['t_sim', 'a', 'b']
+     160 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/gate1_green::link::collision  ×328
+     170 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_front_float_collision_2/gate1_green::link::collision  ×110
+     170 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/gate1_green::link::collision  ×1244
+     180 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/gate1_green::link::collision  ×1667
+     190 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/gate1_green::link::collision  ×88
+     260 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/dome5::link::collision  ×379
+     270 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/dome5::link::collision  ×631
+     280 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/barrier1::link::hull_c  ×51
+     280 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/dome5::link::collision  ×807
+     280 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_mid_float_collision_1/dome5::link::collision  ×54
+     290 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/dome5::link::collision  ×637
+     290 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_front_float_collision_2/dome5::link::collision  ×476
+     290 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_mid_float_collision_1/dome5::link::collision  ×196
+     300 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/barrier1::link::hull_c  ×1584
+     300 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_front_float_collision_2/barrier1::link::hull_c  ×13
+     300 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_front_float_collision_2/dome5::link::collision  ×138
+     300 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_mid_float_collision_1/barrier1::link::hull_c  ×55
+     310 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/barrier1::link::hull_c  ×1206
+     310 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_front_float_collision_2/barrier1::link::hull_c  ×173
+     310 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_mid_float_collision_1/barrier1::link::hull_c  ×85
+     320 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/barrier1::link::hull_c  ×1123
+     330 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/barrier1::link::hull_c  ×1592
+     340 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/barrier1::link::hull_c  ×1179
+     340 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/dome6::link::collision  ×113
+     340 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_mid_float_collision_1/barrier1::link::hull_c  ×272
+     340 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/dome6::link::collision  ×555
+     350 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/barrier1::link::hull_c  ×91
+     350 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/dome6::link::collision  ×1246
+     350 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_mid_float_collision_1/barrier1::link::hull_c  ×46
+     350 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/dome6::link::collision  ×2069
+     360 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/barrier1::link::hull_c  ×669
+     360 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/dome6::link::collision  ×502
+     360 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_mid_float_collision_1/barrier1::link::hull_c  ×139
+     360 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/dome6::link::collision  ×810
+     370 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/barrier1::link::hull_c  ×1083
+     370 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_mid_float_collision_1/barrier1::link::hull_c  ×21
+     370 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/dome6::link::collision  ×137
+     380 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/dome6::link::collision  ×745
+     380 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_mid_float_collision_1/barrier1::link::hull_c  ×368
+     380 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/dome6::link::collision  ×2246
+     380 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__top_base_collision_24/dome6::link::collision  ×26
+     390 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/dome6::link::collision  ×1215
+     390 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/dome6::link::collision  ×2214
+     390 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__top_base_collision_24/dome6::link::collision  ×452
+     400 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/dome6::link::collision  ×1503
+     400 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/dome6::link::collision  ×1739
+     400 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__top_base_collision_24/dome6::link::collision  ×931
+     410 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/barrier1::link::hull_c  ×122
+     410 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/dome6::link::collision  ×1523
+     410 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_mid_float_collision_1/barrier1::link::hull_c  ×41
+     410 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/dome6::link::collision  ×1551
+     410 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__top_base_collision_24/dome6::link::collision  ×179
+     420 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/barrier1::link::hull_c  ×453
+     420 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/dome6::link::collision  ×743
+     420 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_front_float_collision_2/barrier1::link::hull_c  ×330
+     420 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_mid_float_collision_1/barrier1::link::hull_c  ×511
+     420 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/dome6::link::collision  ×2351
+     420 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__top_base_collision_24/dome6::link::collision  ×799
+     430 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/dome6::link::collision  ×1835
+     430 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_front_float_collision_2/barrier1::link::hull_c  ×77
+     430 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_mid_float_collision_1/barrier1::link::hull_c  ×695
+     430 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/dome6::link::collision  ×2498
+     430 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__top_base_collision_24/dome6::link::collision  ×800
+     440 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/dome6::link::collision  ×1670
+     440 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_mid_float_collision_1/barrier1::link::hull_c  ×71
+     440 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/dome6::link::collision  ×2059
+     440 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__top_base_collision_24/dome6::link::collision  ×653
+     450 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/dome6::link::collision  ×1596
+     450 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_front_float_collision_2/barrier1::link::hull_c  ×177
+     450 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_mid_float_collision_1/barrier1::link::hull_c  ×207
+     450 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/dome6::link::collision  ×1842
+     460 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/dome6::link::collision  ×976
+     460 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/dome6::link::collision  ×1122
+     470 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/barrier1::link::hull_c  ×7
+     470 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/dome6::link::collision  ×67
+     470 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_front_float_collision_2/barrier1::link::hull_c  ×517
+     480 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_front_float_collision_2/barrier1::link::hull_c  ×191
+     490 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_front_float_collision_2/barrier1::link::hull_c  ×398
+     490 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/barrier1::link::hull_c  ×4
+     500 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/dome6::link::collision  ×4
+     830 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_front_float_collision_2/gate5_green::link::collision  ×651
+     830 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/gate4_green::link::collision  ×18
+     830 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__top_base_collision_24/gate5_green::link::collision  ×691
+     840 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/gate5_green::link::collision  ×262
+     840 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__top_base_collision_24/gate5_green::link::collision  ×2368
+     850 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/gate5_green::link::collision  ×293
+     850 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__top_base_collision_24/gate5_green::link::collision  ×2156
+     860 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__top_base_collision_24/gate5_green::link::collision  ×2182
+     870 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__top_base_collision_24/gate5_green::link::collision  ×2415
+     880 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__top_base_collision_24/gate5_green::link::collision  ×1706
+## 회피 노드
+band.log contacts.csv contacts.log gate.csv gate_obs0.npy pilot.log placard.csv placard.log search_color.csv search_color.log ## 기록 /tmp/p3keep/p6seg_1640
+cp: cannot stat '/tmp/p3keep/holdsnap3_b1_3/hold_m3.png': No such file or directory
+mode 2  도크 표식 셋 빠짐  파랑삼각형@+3.0 주황원형@+16.6

@@ -1,0 +1,27 @@
+EXIT=0
+           RL 모드 2 · 게이트 1 (G6 감시 1 · 옆미끄러짐 잡기 1 · 빨강 잃으면 제자리 선회 1) · 도킹 1 (한계 90 s, 감시 0, 다 들어가면 위치제어 1, 시작 WP1) · 실행 500 s · 순간이동 1 · 회피기 1 (옆미끄러짐 잡기 1)
+           속력 ? 탐색 선회 1.5 m/s · 장애물 구간 상한 1.5 m/s
+[TP_vrx] 배를 출발선 으로 순간이동 (약 11 초) ? 끄려면 설정 블록에서
+[TP_vrx] VRX 준비 2/2 ? RTF 측정 (10 초)
+     배 위치 (북 -32.02, 동 -0.06) m, RTF = 0.991 → 페이싱
+===== tp_eval ? TP_vrx_seg1 (160.0 s, 3201 점) =====
+[모드 전이]
+     0.0 s  Gate          ( 60.5 s)
+    60.5 s  HoldWP1       ( 22.2 s)
+    82.7 s  ToDock        (  0.0 s)
+    82.7 s  Dock          ( 37.2 s)
+   120.0 s  DockExit      ( 17.3 s)
+   137.2 s  ToSearch      ( 20.7 s)
+   158.0 s  SearchRed     (  2.0 s)
+  WP 부표                   +0.76 m  (t = 69.5 s)
+  장애물 진입·종료 게이트          +27.15 m  (t = 160.0 s)
+  WP2  실패 (부표 최근접 20.84 m)
+[동기 점검]  이동 거리 101.3 m / 속도 적분 100.3 m → k = 1.010  (0.9 ~ 1.08 정상)
+===== 처음부터 (가제보) =====
+  WP2 위치유지 NaN s · 종료 게이트 NaN s · 경계 1 · 장애물 여유 NaN m · 회피기 NaN % · 끝남 0 · k 1.010
+  게이트 6/6 · WP1 82.6 s · 도킹 1 (베이 3 확정, 여유 0.67 m) · 탐색 [false false false] · 부표 여유 게이트 0.19 / WP 0.76 / 탐색 14.61 / 진입·종료 27.15 m
+## 접촉 (가제보 시각 10 s 묶음, 순간이동 시각: )
+  헤더: ['t_sim', 'a', 'b']
+  접촉 없음
+## 회피 노드
+band.log contacts.csv contacts.log gate.csv pilot.log placard.csv placard.log search_color.csv search_color.log ## 기록 /tmp/p3keep/p6seg_1221

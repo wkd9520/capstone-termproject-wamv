@@ -1,0 +1,3 @@
+cp: cannot stat '/tmp/p3keep/holdsnap4_b1_1/hold_m2.png': No such file or directory
+cp: cannot stat '/tmp/p3keep/holdsnap4_b1_1/hold_m3.png': No such file or directory
+cat: '/tmp/p3keep/holdsnap4_b1_1/hold_m*.txt': No such file or directory

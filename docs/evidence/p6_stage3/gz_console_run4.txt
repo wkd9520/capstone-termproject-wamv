@@ -1,0 +1,26 @@
+EXIT=0
+===== tp_eval ? TP_vrx_seg2 (240.0 s, 4801 점) =====
+[모드 전이]
+     0.0 s  Gate          (  0.1 s)
+     0.1 s  ToWP2         ( 11.4 s)
+    11.5 s  HoldWP2       ( 17.6 s)
+    29.1 s  Avoid         (121.2 s)
+   150.3 s  Finish        ( 89.7 s)
+  WP 부표                   +0.77 m  (t = 31.3 s)
+  장애물 진입·종료 게이트           +1.53 m  (t = 151.2 s)
+  WP2  성공 t = 29.0 s (부표 최근접 3.73 m)
+[장애물 구간]  구간 안 110.2 s, 북 -38.7 ~ -15.3 m (경계 ?46 ~ ?8) ? 성공
+  장애물 최소 여유 +0.83 m (막대 4, t = 124.8 s)
+  종료 게이트(동 ?70) 통과 t = 149.6 s
+[동기 점검]  이동 거리 124.7 m / 속도 적분 120.1 m → k = 1.038  (0.9 ~ 1.08 정상)
+===== 장애물부터 (가제보) =====
+  모드 처음 시각: Gate 0.0 ToWP2 0.1 HoldWP2 11.5 Avoid 29.1 Finish 150.3
+  WP2 위치유지 29.0 s · 종료 게이트 149.6 s · 경계 1 · 장애물 여유 0.83 m · 끝남 1 · k 1.038
+## 접촉 (가제보 시각 10 s 묶음, 순간이동 시각: )
+  헤더: ['t_sim', 'a', 'b']
+  접촉 없음
+## 회피 노드
+[INFO] [1796126232.790637814] [tp_obs_avoid]: 회피기 시작 — 여유 1.0 m · 속력 상한 0.8 m/s · 자세 gps · 스캔 /tp/band_scan_level
+[INFO] [1796126376.659483892] [tp_obs_avoid]: 회피기 켜짐
+[INFO] [1796126499.456344931] [tp_obs_avoid]: 회피기 꺼짐 (모드 · 자세 · 스캔)
+avoid.csv avoid_grid.npz avoid.log bag bag.log band.log contacts.csv contacts.log gate.csv pilot.log placard.csv placard.log search_color.csv search_color.log ## 기록 /tmp/p3keep/p6seg_2057

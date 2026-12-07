@@ -1,0 +1,389 @@
+EXIT=0
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 107] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4673] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 108] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4674] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2280] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2281] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4675] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 109] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4676] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4677] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4678] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2282] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2283] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4679] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4680] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4681] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2284] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4682] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2285] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4683] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4684] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 110] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4685] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2286] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2287] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4686] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 111] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4687] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 112] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4688] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4689] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2288] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4690] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2289] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 113] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4691] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 114] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2290] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4692] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2291] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 115] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4693] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4694] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2292] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4695] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4696] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4697] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2293] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4698] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4699] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4700] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4701] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2294] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 116] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4702] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4703] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4704] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 117] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4705] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 118] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2295] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4706] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 119] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2296] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 120] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4707] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2297] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4708] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4709] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4710] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4711] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2299] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 121] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4712] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 122] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4713] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2300] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4714] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2301] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 123] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4715] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4716] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4717] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4718] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4719] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4720] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4721] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2302] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4722] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4723] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4724] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 124] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4725] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2303] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4726] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2304] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 125] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4727] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 126] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2305] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4728] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 127] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4729] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4730] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 128] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4731] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2306] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4732] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 129] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4733] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4734] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2307] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2308] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4735] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 130] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4736] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4737] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 131] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4738] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4739] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 132] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4740] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 133] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4741] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 134] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2309] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4742] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4743] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4744] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4745] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2310] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4746] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4747] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2311] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4748] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4749] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4750] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2312] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4751] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2313] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 135] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4752] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 136] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4753] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2314] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2315] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 137] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4754] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4755] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 138] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2316] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4756] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2317] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 139] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4757] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 140] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2318] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4758] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4759] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4760] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4761] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2319] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4762] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2320] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4763] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4764] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2321] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4765] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4766] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4767] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4768] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4769] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4770] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 141] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4771] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2322] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4772] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 142] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4773] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4774] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 143] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4775] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4776] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 144] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2323] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4777] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2324] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4778] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4779] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2325] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4780] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2326] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4781] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4782] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4783] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4784] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 145] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4785] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4786] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 146] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4787] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2327] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4788] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2328] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 147] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4789] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4790] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 148] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4791] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2329] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4792] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2330] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 149] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2331] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4793] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2332] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4794] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4795] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2333] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2334] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4796] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4797] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4798] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4799] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2335] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4800] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2336] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 150] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 151] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4801] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2337] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 152] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4802] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 153] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4803] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2338] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2339] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4804] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 154] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4805] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4806] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2340] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4807] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4808] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2341] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4809] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2342] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2343] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4810] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 155] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4811] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4812] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2344] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 156] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4813] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2345] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2346] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2347] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2348] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4814] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2349] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 157] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4815] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4816] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2350] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 158] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2351] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4817] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 159] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4818] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4819] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4820] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2352] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 160] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4821] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2353] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4822] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 161] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4823] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4824] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 162] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4825] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4826] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4827] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2354] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4828] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2355] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4829] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4830] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4831] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2356] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4832] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 163] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4833] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4834] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 164] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4835] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4836] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 165] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4837] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4838] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 166] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4839] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4840] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 167] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4841] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4842] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2357] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 168] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4843] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4844] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4845] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4846] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4847] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4848] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2358] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4849] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 169] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4850] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2359] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4851] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 170] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4852] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4853] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 171] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 172] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4854] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 173] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4855] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2360] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4856] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2361] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4857] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4858] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2362] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/position/ground_truth_odometry에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 2363] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 174] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4859] 
+[경고: [/TP_vrx_90580]: 토픽 /wamv/sensors/gps/gps/fix에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 4860] 
+[경고: [/TP_vrx_90580]: 토픽 /vfh/oa_flag에 손실된 메시지가 있습니다. 손실된 메시지 총 개수: 175] 
+===== tp_eval ? TP_vrx_seg1 (160.0 s, 3201 점) =====
+[모드 전이]
+     0.0 s  Gate          ( 70.4 s)
+    70.4 s  HoldWP1       ( 89.6 s)
+  WP 부표                   +0.93 m  (t = 57.2 s)
+  장애물 진입·종료 게이트           +8.40 m  (t = 58.1 s)
+  WP2  실패 (부표 최근접 2.97 m)
+[동기 점검]  이동 거리 5113.2 m / 속도 적분 91.3 m → k = 55.979  (0.9 ~ 1.08 정상)
+===== 처음부터 (가제보) =====
+  WP2 위치유지 NaN s · 종료 게이트 NaN s · 경계 1 · 장애물 여유 NaN m · 회피기 NaN % · 끝남 0 · k 55.979
+  게이트 3/6 · WP1 NaN s · 도킹 0 (베이 3 확정, 여유 NaN m) · 탐색 [false false false] · 부표 여유 게이트 -0.75 / WP 0.93 / 탐색 5.47 / 진입·종료 8.40 m
+## 접촉 (가제보 시각 10 s 묶음, 순간이동 시각: )
+  헤더: ['t_sim', 'a', 'b']
+     130 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/gate1_red::link::collision  ×326
+     140 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_float_collision_12/gate1_red::link::collision  ×298
+     140 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/gate2_red::link::collision  ×1764
+     150 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/gate2_red::link::collision  ×2494
+     160 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/gate3_red::link::collision  ×71
+     160 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/gate2_red::link::collision  ×2498
+     170 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/gate3_red::link::collision  ×1079
+     170 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/gate2_red::link::collision  ×2492
+     180 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/gate3_red::link::collision  ×618
+     180 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/gate2_red::link::collision  ×2480
+     190 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/gate3_red::link::collision  ×1381
+     190 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_front_float_collision_14/gate2_red::link::collision  ×1976
+     190 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_mid_float_collision_13/gate2_red::link::collision  ×523
+     200 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/gate3_red::link::collision  ×573
+     200 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_mid_float_collision_13/gate2_red::link::collision  ×2485
+     210 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/gate3_red::link::collision  ×2495
+     210 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_mid_float_collision_13/gate2_red::link::collision  ×2496
+     220 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/gate3_red::link::collision  ×1011
+     220 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_mid_float_collision_13/gate2_red::link::collision  ×2483
+     230 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/gate3_red::link::collision  ×4
+     230 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_mid_float_collision_13/gate2_red::link::collision  ×2480
+     240 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/gate3_red::link::collision  ×278
+     240 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_mid_float_collision_13/gate2_red::link::collision  ×2494
+     250 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/gate3_red::link::collision  ×196
+     250 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_mid_float_collision_13/gate2_red::link::collision  ×2494
+     260 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/gate3_red::link::collision  ×468
+     260 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_mid_float_collision_13/gate2_red::link::collision  ×2493
+     270 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__left_float_collision/gate3_red::link::collision  ×480
+     270 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_mid_float_collision_13/gate2_red::link::collision  ×2492
+     280 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_mid_float_collision_13/gate2_red::link::collision  ×2498
+     290 s  wamv::wamv/base_link::wamv/base_link_fixed_joint_lump__right_mid_float_collision_13/gate2_red::link::collision  ×2166
+## 회피 노드
+band.log contacts.csv contacts.log gate.csv pilot.log placard.csv placard.log search_color.csv search_color.log ## 기록 /tmp/p3keep/p6seg_1430
+cp: cannot stat '/tmp/p3keep/holdsnap_b3_1/hold_m3.png': No such file or directory
+mode 2  도크 표식 셋 빠짐  

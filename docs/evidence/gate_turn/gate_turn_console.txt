@@ -1,0 +1,28 @@
+########## 판 1 / 3  (struct('gate_guard_on',1,'gate_sway',1,'gate_psi_k',2.5))
+EXIT=1
+실행 실패 (1 번째): block_diagram 'TP_vrx'의 'InitFcn' 콜백을 실행하는 중 오류가 발생했습니다. 
+실행 실패 (2 번째): block_diagram 'TP_vrx'의 'InitFcn' 콜백을 실행하는 중 오류가 발생했습니다. 
+  접촉:
+    없음
+########## 판 2 / 3  (struct('gate_guard_on',1,'gate_sway',1,'gate_psi_k',2.5))
+EXIT=0
+  G1  t =   10.0 s   중심에서 -0.94 m   성공
+  G2  t =   19.7 s   중심에서 -1.49 m   성공
+  G3  t =   27.8 s   중심에서 -0.98 m   성공
+  G4  t =   34.9 s   중심에서 -0.04 m   성공
+  G5  t =   45.7 s   중심에서 -1.44 m   성공
+  G6  t =   54.1 s   중심에서 -1.73 m   성공
+[동기 점검]  이동 거리 44.2 m / 속도 적분 43.6 m → k = 1.014  (0.9 ~ 1.08 정상)
+===== 결과 gturn_2  게이트 6/6 [-0.94 -1.49 -0.98 -0.04 -1.44 -1.73]  RL 80 %  감시 작동 1 번  |v| 0.026  k 1.014
+  여유 G4R 1.81  G4G 1.20  G5R 2.64  G5G 0.25  G6R 2.95  G6G 0.04  
+  G4→G5 최소 선수각 -41°  감시 중 최대 선회율 18 °/s
+  접촉:
+    없음
+########## 판 3 / 3  (struct('gate_guard_on',1,'gate_sway',1,'gate_psi_k',2.5))
+EXIT=1
+실행 실패 (1 번째): block_diagram 'TP_vrx'의 'InitFcn' 콜백을 실행하는 중 오류가 발생했습니다. 
+실행 실패 (2 번째): block_diagram 'TP_vrx'의 'InitFcn' 콜백을 실행하는 중 오류가 발생했습니다. 
+  접촉:
+    없음
+########## 끝
+DONE

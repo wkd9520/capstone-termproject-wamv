@@ -1,0 +1,5 @@
+# WSL (Ubuntu 22.04 · Python 3.10) 에서:  pip3 install --user -r requirements.txt
+# ROS 2 Humble 쪽 (rclpy · cv_bridge · sensor_msgs_py · ros_gz_interfaces) 은 apt — README 1 절
+numpy>=1.24,<2          # 2.x 는 ROS Humble cv_bridge 와 충돌
+opencv-python>=4.5,<4.9 # 확인한 판: 4.8.1.78
+onnxruntime>=1.16       # RL 정책 (rl/models/*.onnx) — 확인한 판: 1.23.2 (CPU)
