@@ -37,7 +37,7 @@ trap stop_all INT TERM HUP EXIT
 
 #  남은 가제보를 끄고, 순간이동 스크립트를 WSL 홈에 둔다
 #  (Simulink Run → tp_init 이 부른다. MATLAB system() 은 한글 · 공백 경로를 못 넘기므로 ~/tp_tools 사본)
-tp_sh "$TP_PRE; bash \"$VRX/TP_vrx_lite/stop_vrx.sh\" >/dev/null 2>&1; mkdir -p ~/tp_tools \"$RUN\"; cp \"$W/tools/teleport_start.sh\" ~/tp_tools/; sleep 4"
+tp_sh "$TP_PRE; bash \"$VRX/TP_vrx_lite/stop_vrx.sh\" >/dev/null 2>&1; mkdir -p ~/tp_tools \"$RUN\"; cp \"$W/tools/teleport_start.sh\" \"$W/tools/contacts_since.py\" ~/tp_tools/; sleep 4"
 
 #  가제보 — NVIDIA GPU 가 보이면 d3d12 로 그 GPU 를 쓴다 (없으면 강의 기본값)
 GPU='command -v nvidia-smi >/dev/null && export GALLIUM_DRIVER=d3d12 MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA'

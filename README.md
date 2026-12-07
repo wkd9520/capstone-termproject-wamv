@@ -146,6 +146,20 @@ MATLAB 에서 바꾸려면 `set_param('TP_vrx/설정', 'dock_bay', '1 서쪽 —
 
 ---
 
+## 3-1. 가산 F4 — 강화학습
+
+게이트 · 도킹을 Unity ML-Agents 로 학습한 정책 (ONNX) 이 몬다. **학습 곡선과 고전 제어 (LOS · 위치제어) 비교표**는 [`docs/f4/README.md`](docs/f4/README.md) 에 있다.
+
+| 항목 (가제보 3 판씩 평균) | RL | 고전 |
+|---|---|---|
+| 게이트 통과 · 도킹 성공 · 접촉 | 6/6 · 3/3 · 0 | 6/6 · 3/3 · 0 |
+| 게이트 시간 · 부표 최소 여유 · 선회율 RMS | 57.4 s · 0.49 m · 3.4 °/s | 48.2 s · 1.22 m · 6.5 °/s |
+| 도킹 시간 · 옆벽 최소 여유 | 37.3 s · 0.65 m | 44.2 s · 1.02 m |
+
+![학습 곡선](docs/f4/learning_curves.png)
+
+---
+
 ## 4. 저장소 구조
 
 ```
@@ -164,6 +178,7 @@ rl/                  RL 지령 노드 + 정책 ONNX (Unity ML-Agents 로 학습)
 tools/               실행 보조 (tp_env.sh · preflight.sh · p3_side.sh · teleport_start.sh) 와 개발 중 실험 스크립트
 docs/simulink/       Simulink 화면 캡처 (제출물 7) — tools/snap_simulink.m 으로 다시 만듦
 docs/report/         보고서 (hwp · pdf) · 발표 자료 (pptx) (제출물 12)
+docs/f4/             가산 F4 — 학습 곡선 · RL 대 고전 제어 비교 (tools/f4_curves.py · f4_compare.sh · f4_table.py)
 docs/evidence/       구간별 실험 기록 (판정 로그 · 그림)
 ```
 
