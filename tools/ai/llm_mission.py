@@ -169,7 +169,7 @@ def interpret(text, backend='rule', log=None, prompt='v1', keep='5m'):
     except Exception as e:                     # LLM 이 안 되면 아무것도 바꾸지 않는다 (안전)
         o, err = {'dock_color': None, 'dock_shape': None, 'search_dir': None, 'start_seg': None,
                   'warnings': [f'LLM 실패 — 설정 블록 값 유지 ({e.__class__.__name__})']}, str(e)
-    obey = backend != 'rule' and prompt == 'v3'
+    obey = backend != 'rule' and prompt == 'v3' and err is None   # 실패면 원문 대조도 안 함 — 아무것도 안 바꿈 (2026-12-08 고침)
     v = validate(text_check(o, text) if obey else o, obey=obey)
     #  MATLAB jsondecode 는 한글 키를 못 살려서 (x__) 방향을 [빨강 초록 노랑] 배열로도 냄
     v['search_dir_v'] = [v['search_dir'][k] for k in RULE_DIR] if v['search_dir'] else None
