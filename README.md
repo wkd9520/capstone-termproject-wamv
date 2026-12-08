@@ -138,18 +138,21 @@ MATLAB 에서 바꾸려면 `set_param('TP_vrx/설정', 'dock_bay', '1 서쪽 —
 2. **`results/`:** 같은 내용이 `<모델>_play_<시각>.{png,csv,mat}` 으로 남는다.
 3. **접촉:** WSL `/tmp/tp_run/<시각>/contacts.csv` 를 본다. 비어 있으면 접촉 0 이다.
 
-기준 주행 (2026-12-04, 처음부터 끝까지 한 번, 녹화본):
+**반복 시행 (제출물 11, 2026-12-09):** 이 저장소를 그대로 써서 위 길 (`run_all.sh` → `setup` → Run, 설정 기본값) 로 가제보 전 구간 6 판. **유효 5 판 모두 완주 · 접촉 0.** 1 판은 k 1.145 로 무효 (위치 튐). 판별 표 · 판정 원문 · 항적은 [`docs/runs/`](docs/runs/README.md).
 
-| 항목 | 결과 |
+| 항목 (유효 5 판) | 결과 |
 |---|---|
-| 게이트 | 6 / 6 순서대로 (게이트 끝 78.8 s) |
-| 위치유지 WP1 · WP2 | 성공 (97.1 s · 338.4 s) |
-| 도킹 | 베이 3 (빨강 삼각형), 옆벽 여유 0.68 m |
-| 탐색 | 빨강 · 초록 시계 · 노랑 반시계, 3 / 3 |
-| 장애물 | 최소 여유 1.13 m, 회피기 사용 100 % |
-| 종료 게이트 | 406.8 s |
-| 접촉 | 0 |
-| 실시간 플롯 RMS | 헤딩 0.98° · 전진속도 0.071 m/s · 횡속도 (도킹) 0.027 m/s · 위치 (위치유지) 0.70 m |
+| 게이트 | 6 / 6 순서대로 (5 판 모두) |
+| 위치유지 WP1 · WP2 | 성공 (71.9 ± 5.6 s · 331.2 ± 6.3 s) |
+| 도킹 | 베이 3 (빨강 삼각형) 5 / 5, 옆벽 여유 1.49 ~ 1.52 m · B3 6 / 6 |
+| 탐색 | 빨강 · 초록 시계 · 노랑 반시계, 3 / 3 (5 판 모두) |
+| 장애물 | 최소 여유 1.07 ~ 1.31 m, 회피기 사용 100 % |
+| 종료 게이트 | 399.5 ± 6.5 s |
+| 접촉 | 0 (5 판 모두) |
+| 실시간 플롯 RMS | 헤딩 0.80° · 전진속도 0.053 m/s · 횡속도 (도킹) 0.053 m/s · 위치 (위치유지) 0.69 m |
+| 동기 점검 k | 1.007 ± 0.004 (0.9 ~ 1.08) |
+
+녹화 (5 판째): [Releases](https://github.com/wkd9520/capstone-termproject-wamv/releases/latest) — `full_mission_x1.mp4` · `full_mission_x4.mp4` · `gcs_x1.mp4`.
 
 **옆걸음 도킹 마무리 (B3, 2026-12-07)**
 - **흐름:** RL 이 WP1 에서 베이 앞 (선체 중심 북 19.3, 선수가 입구선에서 약 0.75 m 앞) 까지 몬다. 위치제어가 북 19.8 에서 선수를 서향 (−90°) 으로 돌린다. 그다음 선수각을 묶은 채 0.4 m/s 옆걸음으로 베이 안 (북 26) 에 들어가 멈추고, 같은 길을 옆걸음으로 나온다.
@@ -253,11 +256,11 @@ ros/                 ROS 2 인지 · 회피 노드 (제출물 3) — ros/README.
 rl/                  RL 지령 노드 + 정책 ONNX (Unity ML-Agents 로 학습)
 tools/               실행 보조 (tp_env.sh · preflight.sh · p3_side.sh · teleport_start.sh) 와 개발 중 실험 스크립트
 docs/simulink/       Simulink 화면 캡처 (제출물 7) — tools/snap_simulink.m 으로 다시 만듦
-docs/report/         발표 자료 (pptx) (제출물 12)
 docs/f4/             가산 F4 — 학습 곡선 · RL 대 고전 제어 비교 (tools/f4_curves.py · f4_compare.sh · f4_table.py)
 docs/f1/             가산 F1 — LLM 대 규칙 파서 비교 · 프롬프트–출력 로그
 docs/f2/             가산 F2 — VLM 대 OpenCV 비교 (데이터셋 80 장 · 정답 · 원출력) · 가제보 판 로그 · 부하 측정
 tools/ai/            가산 F1 · F2 — llm_mission.py · llm_eval.py · vlm_capture.py · vlm_eval.py · vlm_load_test.py · setup_ai.sh · ai_up.sh (AI=1)
+docs/runs/           반복 시행 집계표 (제출물 11) — 판별 판정 원문 · 항적 · 접촉 기록
 docs/evidence/       구간별 실험 기록 (판정 로그 · 그림)
 ```
 
@@ -274,11 +277,10 @@ docs/evidence/       구간별 실험 기록 (판정 로그 · 그림)
 | 5 | 종료 스크립트 | [`stop.sh`](stop.sh) |
 | 6 | README | 이 파일 |
 | 7 | Simulink 화면 캡처 | [`docs/simulink/`](docs/simulink) — 최상위 · 유도 · 미션 · Stateflow · 제어 (위치 · 헤딩/속도) · 추력배분 · GCS |
-| 8 | GCS | [`simulink/tp_gcs.m`](simulink/tp_gcs.m) + 모델 `GCS` 상자 (Run 하면 뜸) · 녹화는 Releases — `gcs_x1.mp4` |
-| 9 | 연속 완주 녹화 | Releases — `full_mission_x1.mp4` (원속) · `full_mission_x4.mp4` (4 배속) |
-| 10 | 실시간 플롯 녹화 | GCS 창 오른쪽 네 칸 — Releases `gcs_x1.mp4` |
-| 11 | 반복 시행 집계표 | (준비 중) |
-| 12 | 발표 자료 (보고서는 안내에 따라 내지 않음) | [`docs/report/`](docs/report) |
+| 8 | GCS | [`simulink/tp_gcs.m`](simulink/tp_gcs.m) + 모델 `GCS` 상자 (Run 하면 뜸) · 녹화는 [Releases](https://github.com/wkd9520/capstone-termproject-wamv/releases/latest) — `gcs_x1.mp4` |
+| 9 | 연속 완주 녹화 | [Releases](https://github.com/wkd9520/capstone-termproject-wamv/releases/latest) (반복 시행 5 판째) — `full_mission_x1.mp4` (원속) · `full_mission_x4.mp4` (4 배속) |
+| 10 | 실시간 플롯 녹화 | GCS 창 오른쪽 네 칸 — [Releases](https://github.com/wkd9520/capstone-termproject-wamv/releases/latest) `gcs_x1.mp4` |
+| 11 | 반복 시행 집계표 | [`docs/runs/`](docs/runs/README.md) — 가제보 전 구간 6 판 (유효 5 판 모두 완주 · 접촉 0) |
 
 ---
 
