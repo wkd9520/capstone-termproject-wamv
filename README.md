@@ -6,6 +6,8 @@
 - **유도 · 제어 · 추력배분** — Simulink (선미 2 + 선수 1 추진기)
 - **인지** — ROS 2 파이썬 노드: 카메라 OpenCV, 라이다 점군 띠 스캔
 - **게이트 · 도킹** — RL 정책 (ONNX) 이 지령(속도 · 선회율)만 내고, PID 와 배분은 Simulink 가 한다
+- **도킹 마무리** — RL 이 베이 앞까지 몰면 위치제어가 서향으로 돌려 **순수 옆걸음**으로 넣고 뺀다 (B3)
+- **가산 (켜야 돎)** — F1 LLM 임무 지시 · F2 VLM 표식 판정 (`AI=1`, [`docs/f1`](docs/f1/README.md) · [`docs/f2`](docs/f2/README.md)) · F4 강화학습 ([`docs/f4`](docs/f4/README.md))
 - **장애물** — VFH 회피기가 지령만 낸다
 
 ---
@@ -20,6 +22,8 @@ bash run_all.sh            # 월드 · 배 · 인지 노드 (Git Bash 또는 WSL
 1. `VRX 준비됨` 이 나오면 MATLAB R2024b 에서 이 폴더로 가서 `>> setup` 을 친다.
 2. `TP_vrx` 를 열고 **Run (▶)** 을 누른다.
 3. 끌 때는 `run_all.sh` 창에서 **Ctrl+C**, 또는 다른 창에서 `bash stop.sh` 를 친다. `gz sim` 까지 꺼진다.
+
+가산 LLM · VLM 은 **기본으로 꺼져 있다.** 위 두 줄은 GPU · 모델 없이 그대로 돈다. 켜는 법은 [3-2](#3-2-가산-f1--llm-임무-지시) · [3-3 절](#3-3-가산-f2--vlm-표식-판정).
 
 | 환경변수 | 값 | 쓰는 곳 |
 |---|---|---|
@@ -72,6 +76,7 @@ pip3 install --user -r requirements.txt                           # numpy<2 · o
 | 월드 + 배 | 강의 `TP_haeyang/run_haeyang.sh lite gui` | `haeyangnuri` + WAM-V (3 추진기 · 3D 라이다 · 카메라) |
 | 라이다 띠 스캔 | [`ros/tp_perception/cloud_band_scan.py`](ros/tp_perception/cloud_band_scan.py) | 점군 → 수면 위 높이 띠의 가상 LaserScan |
 | 도킹 표식 | [`ros/tp_perception/placard_judge.py`](ros/tp_perception/placard_judge.py) | 지정 색 + 모양 표식의 방위 |
+| 도킹 표식 (가산 F2, `AI=1` 일 때만) | [`ros/tp_perception/vlm_judge.py`](ros/tp_perception/vlm_judge.py) + Ollama | 베이를 고르는 모드 2 · 3 에서 VLM 이 표식 판정 |
 | 탐색 부표 색 | [`ros/tp_perception/search_color.py`](ros/tp_perception/search_color.py) | 가장 큰 부표의 색 · 방위 |
 | 장애물 회피 | [`ros/tp_avoid/obs_avoid.py`](ros/tp_avoid/obs_avoid.py) | VFH 지령 (모드 12 에서만) |
 | RL 지령 | [`rl/rl_pilot.py`](rl/rl_pilot.py) + [`rl/models/*.onnx`](rl/models) | 게이트 · 도킹 정책 → 속도 · 선회율 지령 |
@@ -119,7 +124,9 @@ Run 을 누르면 `tp_init` 이 차례로 한다.
 | 시작 구간 | 1 처음부터 | 2 장애물부터 |
 | 실행 시간 | 500 s | |
 | RL 게이트 · 도킹 | 켬 | 끔 |
+| 도킹 옆걸음 마무리 | 켬 | 끔 = 전진 접안 (RL 이 베이 안까지) |
 | 장애물 회피기 | 켬 | 끔 |
+| 가산 F1 — LLM 임무 지시 · 지시문 | 끔 | 켬 (`AI=1 bash run_all.sh` 일 때) |
 
 MATLAB 에서 바꾸려면 `set_param('TP_vrx/설정', 'dock_bay', '1 서쪽 — 파랑 네모')` 처럼 한다 ([`simulink/tp_settings.m`](simulink/tp_settings.m)).
 
@@ -144,6 +151,22 @@ MATLAB 에서 바꾸려면 `set_param('TP_vrx/설정', 'dock_bay', '1 서쪽 —
 | 접촉 | 0 |
 | 실시간 플롯 RMS | 헤딩 0.98° · 전진속도 0.071 m/s · 횡속도 (도킹) 0.027 m/s · 위치 (위치유지) 0.70 m |
 
+**옆걸음 도킹 마무리 (B3, 2026-12-07)**
+- **흐름:** RL 이 WP1 에서 베이 앞 (선체 중심 북 19.3, 선수가 입구선에서 약 0.75 m 앞) 까지 몬다. 위치제어가 북 19.8 에서 선수를 서향 (−90°) 으로 돌린다. 그다음 선수각을 묶은 채 0.4 m/s 옆걸음으로 베이 안 (북 26) 에 들어가 멈추고, 같은 길을 옆걸음으로 나온다.
+- **판정:** [`tp_eval`](simulink/tp_eval.m) 4-1 절이 B3 를 판정한다. D6 은 옆걸음 단계만 본다 ([`tp_rms`](simulink/tp_rms.m)).
+- **결과:** 가제보 7 판 (판마다 새 가제보) 이 모두 완주 · 접촉 0 · **B3 6/6** 이었다.
+
+| 판 | 베이 | 자세오차 최대 | 최대 \|u\| | \|v\| > 0.3 연속 | D6 횡속도 RMS | 옆벽 여유 | 종료 |
+|---|---|---|---|---|---|---|---|
+| 1 (선회점 18.5) | 3 | 0.04° | 0.050 m/s | 16.6 s | 0.057 m/s | 1.52 m | 409.6 s |
+| 2 | 3 | 0.65° | 0.057 | 13.3 s | 0.058 | 1.52 m | 405.5 s |
+| 3 | 3 | 0.73° | 0.074 | 13.2 s | 0.059 | 1.53 m | 401.5 s |
+| 4 (LLM 지시) | 2 | 0.67° | 0.050 | 13.2 s | 0.060 | 1.54 m | 389.9 s |
+| 5 (LLM 지시) | 1 | 0.73° | 0.055 | 13.2 s | 0.058 | 1.52 m | 380.4 s |
+| 기준 | | ≤ 5° | ≤ 0.25 | ≥ 2 s | ≤ 0.15 | | ≤ 450 s (7 분 30 초) |
+
+- **표에 없는 두 판:** LLM 지시로 돈 판이 두 판 더 있었고, 그중 하나는 GPS 손실로 k 1.087 이라 무효이다 ([`docs/f1`](docs/f1/README.md) 3 절). 다른 하나 (베이 1) 도 B3 6/6 이었다.
+
 ---
 
 ## 3-1. 가산 F4 — 강화학습
@@ -157,6 +180,58 @@ MATLAB 에서 바꾸려면 `set_param('TP_vrx/설정', 'dock_bay', '1 서쪽 —
 | 도킹 시간 · 옆벽 최소 여유 | 37.3 s · 0.65 m | 44.2 s · 1.02 m |
 
 ![학습 곡선](docs/f4/learning_curves.png)
+
+- **비교 조건:** 위 도킹 비교는 RL 이 베이 안까지 모는 **전진 접안**으로 쟀다. 최종 설정은 옆걸음 마무리이고, 이때 RL 은 베이 앞까지만 몬다 (Dock 시간의 약 34 %).
+
+---
+
+## 3-2. 가산 F1 — LLM 임무 지시
+
+출발 전에 자연어 지시 하나를 로컬 LLM (Ollama `qwen2.5:7b`) 이 해석한다.
+- **바꾸는 값:** 도킹 표식 (→ 목표 베이 · 정지점) · 시작 구간 (→ Stateflow 시작 상태) · 탐색 선회 방향.
+- **도킹 표식:** 색이나 모양 하나만 지시해도 (예: "도킹은 초록"), 이 월드에 그런 표식이 하나뿐이면 나머지를 채운다.
+- **탐색 방향 (프롬프트 v3):** 지시가 있으면 지시를 따른다 (예: "선회는 전부 반시계"). 규정 5.2(6) 과 다르면 경고를 낸다 — 그 색의 채점 방향 점수를 잃는다. 지시가 없으면 규정대로 (빨강 · 초록 시계, 노랑 반시계).
+- **실패하면:** 아무것도 바꾸지 않는다.
+- **자세히:** [`docs/f1/README.md`](docs/f1/README.md)
+
+```bash
+bash tools/ai/setup_ai.sh    # 한 번 — Ollama v0.40.21 · qwen2.5:7b (ID 고정, 약 5 GB)
+AI=1 bash run_all.sh         # Ollama 서버까지. 설정 블록 'LLM 임무 지시' 켜고 지시문 → Run
+```
+
+| 지시문 해석 (LLM 3 판 평균) | 규칙 파서 (안 씀) | LLM |
+|---|---|---|
+| 시험 30 문장 완전 일치 | 24 | **27** |
+| 따로 둔 10 문장 (프롬프트 고치기 전에 적음) | 8 | **10** |
+| 엉뚱한 표식을 목표로 냄 (위험) | 4 번 | **0 번** |
+
+위 표는 프롬프트 v1 (탐색 방향은 규정 고정) 의 비교다. v3 는 탐색 방향만 지시를 따르게 바꾼 것으로, 비교표는 아직 없다 ([`docs/f1`](docs/f1/README.md) 5 절).
+프롬프트–출력 로그는 [`docs/f1/eval/`](docs/f1/eval) (시험) 와 [`docs/f1/llm_mission_runs.jsonl`](docs/f1/llm_mission_runs.jsonl) (가제보 실행) 에 있다.
+
+---
+
+## 3-3. 가산 F2 — VLM 표식 판정
+
+도킹 베이를 고르는 순간 (모드 2 · 3) 에 도크 표식의 색 · 모양을 VLM (Ollama `qwen2.5vl:7b`) 이 판정한다.
+- **노드:** [`ros/tp_perception/vlm_judge.py`](ros/tp_perception/vlm_judge.py)
+- **토픽:** OpenCV 노드와 같은 토픽 · 같은 꼴로 내므로 Simulink 는 그대로다.
+- **확정하면:** VLM 이 같은 표식을 2 번 이어 보면 확정하고 모델을 내린다.
+- **실패하면:** 같은 화면을 OpenCV 로 판정한다.
+- **보기:** 카메라 창 (`cam_view`) 에 VLM 이 본 표식 (자홍 꺾쇠 상자) · 묻는 중 (훑는 줄 · 깜빡 테두리) · 확정 (초록 테두리) 이 그려진다 ([`docs/f2`](docs/f2/README.md) 5 절). 로그는 실행 폴더의 `vlm.log` · `vlm.csv` (`src` 칸 vlm / opencv).
+- **자세히:** [`docs/f2/README.md`](docs/f2/README.md)
+
+```bash
+bash tools/ai/setup_ai.sh    # 한 번 — qwen2.5vl:7b (ID 고정, 약 6 GB)
+AI=1 bash run_all.sh         # vlm_judge 가 뜸 → MATLAB 에서 Run
+```
+
+| 가제보 화면 80 장 (정답 = 월드 좌표) | OpenCV (기존 노드) | VLM 7b |
+|---|---|---|
+| 도크 표식 찾음 (색 + 모양 + 방위 ±4°) | 69 % | **91 %** |
+| 거짓 양성 | 50 | **7** |
+| 탐색 부표 색 | **91 %** | 78 % (그래서 부표는 OpenCV 그대로) |
+
+가제보 전 구간 (VLM 이 베이를 고름) 3 판은 모두 지정 베이를 골랐다. 베이 3 · 2 · 1 각 한 판이고, 모두 유효 완주 · 접촉 0 · B3 6/6 이었다.
 
 ---
 
@@ -172,13 +247,17 @@ simulink/            TP_vrx.slx · TP_offline.slx + 생성 · 설정 스크립�
   tp_params.m          모든 파라미터 (코스 좌표 · 게인 · 모드)
   tp_init.m · tp_stop.m · tp_eval.m · tp_run.m · tp_settings.m
   tp_gcs.m · tp_rms.m     GCS 창 (위성지도 · 모드 · 실시간 플롯) · RMS 정의
+  tp_llm.m                가산 F1 — 출발 전 LLM 임무 지시 (llm_on 일 때만)
   tp_wsl.m · tp_course.m   WSL 호출 · 강의 저장소 찾기 (경로를 박지 않음)
 ros/                 ROS 2 인지 · 회피 노드 (제출물 3) — ros/README.md
 rl/                  RL 지령 노드 + 정책 ONNX (Unity ML-Agents 로 학습)
 tools/               실행 보조 (tp_env.sh · preflight.sh · p3_side.sh · teleport_start.sh) 와 개발 중 실험 스크립트
 docs/simulink/       Simulink 화면 캡처 (제출물 7) — tools/snap_simulink.m 으로 다시 만듦
-docs/report/         보고서 (hwp · pdf) · 발표 자료 (pptx) (제출물 12)
+docs/report/         발표 자료 (pptx) (제출물 12)
 docs/f4/             가산 F4 — 학습 곡선 · RL 대 고전 제어 비교 (tools/f4_curves.py · f4_compare.sh · f4_table.py)
+docs/f1/             가산 F1 — LLM 대 규칙 파서 비교 · 프롬프트–출력 로그
+docs/f2/             가산 F2 — VLM 대 OpenCV 비교 (데이터셋 80 장 · 정답 · 원출력) · 가제보 판 로그 · 부하 측정
+tools/ai/            가산 F1 · F2 — llm_mission.py · llm_eval.py · vlm_capture.py · vlm_eval.py · vlm_load_test.py · setup_ai.sh · ai_up.sh (AI=1)
 docs/evidence/       구간별 실험 기록 (판정 로그 · 그림)
 ```
 
@@ -199,7 +278,7 @@ docs/evidence/       구간별 실험 기록 (판정 로그 · 그림)
 | 9 | 연속 완주 녹화 | Releases — `full_mission_x1.mp4` (원속) · `full_mission_x4.mp4` (4 배속) |
 | 10 | 실시간 플롯 녹화 | GCS 창 오른쪽 네 칸 — Releases `gcs_x1.mp4` |
 | 11 | 반복 시행 집계표 | (준비 중) |
-| 12 | 보고서 | [`docs/report/`](docs/report) |
+| 12 | 발표 자료 (보고서는 안내에 따라 내지 않음) | [`docs/report/`](docs/report) |
 
 ---
 

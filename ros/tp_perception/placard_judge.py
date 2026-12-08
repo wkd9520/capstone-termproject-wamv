@@ -12,7 +12,8 @@
 
   구독  /tp/dock/target   std_msgs/Int32  10·색 + 모양 (Simulink 설정 블록) — 오면 찾을 표식을 바꾼다
 
-  python3 placard_judge.py --color 초록 --shape 원형 [--rate 5] [--log /tmp/placard.csv]
+  python3 placard_judge.py --color 초록 --shape 원형 [--rate 5] [--log /tmp/placard.csv] [--quiet-modes 2,3]
+  --quiet-modes: 가산 F2 (VLM=1) 에서 vlm_judge.py 가 내는 모드에서는 쉼. 주지 않으면 늘 냄 (기본)
     색 : 빨강 초록 파랑 노랑 주황    모양 : 삼각형 원형 네모   (--color/--shape 는 첫 값)
 """
 import argparse
@@ -78,6 +79,10 @@ class PlacardJudge(Node):
         self.create_subscription(Image, CAM_IMAGE, lambda m: setattr(self, 'img', m), SENSOR_QOS)
         self.create_subscription(CameraInfo, CAM_INFO, self.on_info, SENSOR_QOS)
         self.create_subscription(Int32, TARGET, self.on_target, 10)
+        self.quiet = {int(x) for x in a.quiet_modes.split(',') if x.strip()}
+        self.mode = 0
+        if self.quiet:   # 가산 F2 — 그 모드에서는 vlm_judge 가 같은 토픽을 냄
+            self.create_subscription(Int32, '/usv/mission/mode', lambda m: setattr(self, 'mode', int(m.data)), 10)
         self.create_timer(1.0 / a.rate, self.tick)
         self.log = None
         if a.log:
@@ -99,7 +104,7 @@ class PlacardJudge(Node):
         self.k = (float(m.k[0]), float(m.k[2]), float(m.k[4]), float(m.k[5]))   # fx cx fy cy
 
     def tick(self):
-        if self.img is None or self.k is None:
+        if self.img is None or self.k is None or self.mode in self.quiet:
             return
         fx, cx, fy, cy = self.k
         found = find_placards(self.br.imgmsg_to_cv2(self.img, desired_encoding='bgr8'), self.a)
@@ -137,6 +142,7 @@ def make_parser(need_target=True):
     ap.add_argument('--no-color-only', dest='allow_color_only', action='store_false',
                     help='모양이 안 맞으면 색이 하나뿐이어도 받지 않음')
     ap.add_argument('--log', default='')
+    ap.add_argument('--quiet-modes', default='', help='이 Stateflow 모드에서는 내지 않음 (가산 F2: vlm_judge 가 냄, 예 2,3)')
     return ap
 
 

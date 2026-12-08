@@ -12,7 +12,12 @@ done
 python3 "$HERE/ros/tp_perception/cloud_band_scan.py" > "$OUT/band.log" 2>&1 & B=$!
 DC=${DOCK_COLOR:-초록}; DS=${DOCK_SHAPE:-원형}
 python3 "$HERE/rl/rl_pilot.py" --log "$OUT/gate" --dock-shape "$DS" "$@" > "$OUT/pilot.log" 2>&1 & P=$!
-python3 "$HERE/ros/tp_perception/placard_judge.py" --color "$DC" --shape "$DS" --log "$OUT/placard.csv" > "$OUT/placard.log" 2>&1 & J=$!
+Q=; V=
+if [ "${VLM:-0}" = "1" ]; then      # 가산 F2 — 베이를 고르는 모드 (2 · 3) 에서는 VLM 이 표식을 판정 (안 되면 그 노드가 OpenCV 로)
+  Q="--quiet-modes 2,3"
+  python3 "$HERE/ros/tp_perception/vlm_judge.py" --color "$DC" --shape "$DS" --log "$OUT/vlm.csv" ${VLM_ARGS:-} > "$OUT/vlm.log" 2>&1 & V=$!
+fi
+python3 "$HERE/ros/tp_perception/placard_judge.py" --color "$DC" --shape "$DS" --log "$OUT/placard.csv" $Q > "$OUT/placard.log" 2>&1 & J=$!
 python3 "$HERE/ros/tp_perception/search_color.py" --log "$OUT/search_color.csv" > "$OUT/search_color.log" 2>&1 & S=$!
 A=
 if [ "${AVOID:-1}" != "0" ]; then   # P6 회피 노드 — mode 12 (Avoid) 에서만 /vfh/oa_flag 를 세움 (2026-12-01)
@@ -27,6 +32,6 @@ sleep 4
 gz topic -t /vrx/release -m gz.msgs.Empty -p ""
 echo side-ready
 sleep "$SEC"
-kill -TERM $P $S $B $J $A 2>/dev/null; [ -n "$G" ] && kill -INT $G 2>/dev/null
+kill -TERM $P $S $B $J $A $V 2>/dev/null; [ -n "$G" ] && kill -INT $G 2>/dev/null
 wait 2>/dev/null
 echo side-done

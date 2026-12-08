@@ -78,7 +78,7 @@ G.names = B('mode_name', {});
 col = B('log_cols', {});
 for n = {'t','mode','x_n','y_n','psi','u','v','r','psi_ref','u_cmd','v_cmd','x_ref','y_ref', ...
          'FL','FR','FB','rl_ok','oa','bay_sel','turns', ...
-         'rl_active','rl_u','rl_w','rl_guard','hold_t','search_dir_cmd','dir_src'}
+         'rl_active','rl_u','rl_w','rl_guard','hold_t','search_dir_cmd','dir_src','dock_phase'}
     G.c.(n{1}) = find(strcmp(col, n{1}));
 end
 %  기록 — [t mode x y psi u v psiref(펼친 값) ucmd vcmd xref yref]
@@ -90,6 +90,7 @@ G.nDraw = 0;  G.drawSum = 0;  G.drawMax = 0;  G.w0 = [];
 G.crit = [5 0.2 0.15 1.0];
 G.refModes = [2 3 4 5 11 13];                  % 위치 목표점 (x_ref · y_ref) 을 쓰는 모드 — 위치유지 · 도킹 · 탈출 · 끝
 G.holdT = B('hold_T', 5);  G.req = B('search_turns', 1.05);  G.rd = B('search_rd', 5);   % 로직 칸의 진행 표시
+G.sway = B('dock_sway', 0) > 0.5;             % 옆걸음 마무리 — D6 은 옆걸음 단계 (dock_phase 7) 만 (tp_rms 와 같음)
 G.dockC = B('dock_color', '');  G.dockS = B('dock_shape', '');
 
 scr = get(0, 'ScreenSize');
@@ -255,7 +256,7 @@ if run && n > G.nw
         e = v(c.u_cmd) - v(c.u);  G.sq(2) = G.sq(2) + e^2;  G.cnt(2) = G.cnt(2) + 1;
     end
 end
-if md == 4
+if md == 4 && (~G.sway || round(v(c.dock_phase)) == 7)
     e = v(c.v_cmd) - v(c.v);  G.sq(3) = G.sq(3) + e^2;  G.cnt(3) = G.cnt(3) + 1;
 end
 k7 = find([2 11] == md);
@@ -362,7 +363,7 @@ M = {'게이트 6 쌍을 순서대로 통과',             '마지막 게이트 
      'WP1 위치유지 — 5 m 안 · 0.1 m/s 이하 5 s', '위치유지 판정 성공 (hold_ok)'
      '도크 앞 접근점으로 — 표식으로 베이 확정',  '접근점 도달 (at_end)'
      '지정 표식 베이로 진입 · 베이 안 정지',     '베이 안 정지 판정 (dock_done)'
-     '도크에서 후진으로 빠져나옴',               '도크 밖 지점 도달 (exit_done)'
+     '도크에서 빠져나옴 (후진 · 옆걸음)',        '도크 밖 지점 도달 (exit_done)'
      '탐색 구역 (빨강 부표) 으로',               '경로 끝 (at_end)'
      '빨강 부표 둘레 선회',                      '선회 바퀴 ≥ 요구 바퀴 (turns)'
      '초록 부표 둘레 선회',                      '선회 바퀴 ≥ 요구 바퀴 (turns)'
@@ -395,6 +396,13 @@ switch md
         if rlUse
             gd = {sprintf('RL 정책 UGVDocking.onnx (rl_pilot.py) → 지령 u %.2f m/s · 선회율 %+.2f rad/s', v(c.rl_u), v(c.rl_w)), ...
                   '      → Simulink RlSeam 이 받아 헤딩 · 속도 기준으로 (PID · 배분은 Simulink)'};
+        elseif G.sway && round(v(c.dock_phase)) == 6
+            gd = {'옆걸음 마무리 6 — RL 이 베이 앞까지 몰고 넘김 → 선회점에 버티며 선수를 서향 (−90°) 으로'};
+        elseif G.sway && round(v(c.dock_phase)) == 7
+            gd = {sprintf('옆걸음 마무리 7 — 선수각 고정, 순수 옆걸음으로 베이 안으로 (v_cmd %+.2f · v %+.2f m/s · u %+.2f)', ...
+                          v(c.v_cmd), v(c.v), v(c.u))};
+        elseif G.sway && round(v(c.dock_phase)) == 3
+            gd = {'옆걸음 마무리 3 — 베이 안 정지점에서 서향으로 버팀 (정지 판정)'};
         elseif rlOn
             gd = {'RL 이 넘김 → 위치제어로 베이 정지점에 재정렬 (베이 안에 다 들어감 · 감시)'};
         else
@@ -402,7 +410,11 @@ switch md
         end
         pc = '카메라 표식 방위 · 고각 (placard_judge) + 라이다 띠 스캔 → RL 관측';
     case 5
-        gd = {'위치제어 — 후진으로 도크를 빠져나와 서쪽으로'};
+        if G.sway
+            gd = {'위치제어 — 서향 그대로 옆걸음으로 도크를 빠져나와 탐색 쪽으로 선수'};
+        else
+            gd = {'위치제어 — 후진으로 도크를 빠져나와 서쪽으로'};
+        end
         pc = 'GPS · IMU';
     case {6, 10}
         gd = {'LOS — 경로점 따라 헤딩 추종'};
@@ -444,7 +456,7 @@ if ~isempty(pg), s{end + 1} = ['진행   ' pg]; end
 end
 
 function G = titles(G)
-lab = {'D4 헤딩 \psi vs \psi_{ref}', 'D5 전진속도 u vs u_{cmd}', 'D6 횡속도 v vs v_{cmd} (도킹)', 'D7 위치 x·y vs 목표 (위치유지)'};
+lab = {'D4 헤딩 \psi vs \psi_{ref}', 'D5 전진속도 u vs u_{cmd}', 'D6 횡속도 v vs v_{cmd} (옆걸음 도킹)', 'D7 위치 x·y vs 목표 (위치유지)'};
 unit = {'°', ' m/s', ' m/s', ' m'};
 fmt = {'%.2f', '%.3f', '%.3f', '%.2f'};
 for k = 1:4

@@ -232,7 +232,7 @@ setFcn([g '/TurnCount'], turnCountCode(), {});
 addFrom(g, 'Fr_dir_tc', 'dir', [420 2215 460 2237]);
 L(g, 'Fr_dir_tc/1', 'TurnCount/8');
 
-% ---- BerthRef — 전진 접안 · 후진 탈출 · RL 인계 -------------------------
+% ---- BerthRef — 전진 접안 · 후진 탈출 · RL 인계 · 옆걸음 마무리 (dock_sway) -------------------------
 %  출력 x_ref · y_ref 는 **접안 기준점** 이다. 위치유지 점과 섞이지 않도록
 %  태그 이름을 x_dock · y_dock 으로 바꾼다 (고르는 것은 Mission 의 ModeSwitch)
 set_param([g '/Go_x_ref'], 'GotoTag', 'x_dock', 'Name', 'Go_x_dock');
@@ -287,7 +287,7 @@ note(g, [1150 80], sprintf(['8주차 Guidance — 함수 넷의 이름 · 자리
     '  WpManager  모드마다 자기 경로 (wp_rng = [wp_first; wp_cnt])\n' ...
     '  LoiterVF   한 글자도 안 바꿈 — 중심 · 방향은 LoiterPick 이 모드로 고름\n' ...
     '  TurnCount  탐색 모드 셋 (7 · 8 · 9), 모드가 바뀌면 0 부터, 규정 방향으로 돈 각만\n' ...
-    '  BerthRef   전진 접안 · 후진 탈출 · RL 인계 (RL 이 모는 동안 단계 2 에 묶음)\n' ...
+    '  BerthRef   RL 인계 · 옆걸음 마무리 (6 선회 · 7 옆걸음 · 3 정지 · 4 옆걸음 탈출) 또는 전진 접안\n' ...
     '새로 붙은 것 (오른쪽)\n' ...
     '  SearchDir  카메라 색 판정 → 선회 방향 (P2)\n' ...
     '  DockSel    도킹 표식 판정 → 베이 (P4)']));
@@ -816,6 +816,8 @@ mk.addParameter('Type', 'checkbox', 'Name', 'gate_sway', 'Prompt', '게이트 �
                 'Value', 'on', 'Evaluate', 'off');
 mk.addParameter('Type', 'checkbox', 'Name', 'wp1_aim', 'Prompt', 'WP1 위치유지 · RL 도킹 출발 때 선수를 목표 표식 쪽으로 (끄면 북향)', ...
                 'Value', 'on', 'Evaluate', 'off');   % 2026-12-02 사용자
+mk.addParameter('Type', 'checkbox', 'Name', 'dock_sway', 'Prompt', '도킹 옆걸음 마무리 — RL 이 베이 앞까지, 위치제어가 서향으로 돌려 순수 옆걸음 진입 · 탈출 (끄면 전진 접안)', ...
+                'Value', 'on', 'Evaluate', 'off');   % 2026-12-07 사용자 (B3)
 frm = {'1 접근점 — 베이 앞 9 m 에서 정렬한 뒤', '2 WP1 — 위치유지 원에서 바로'};
 mk.addParameter('Type', 'popup', 'Name', 'rl_dock_from', 'Prompt', 'RL 도킹 시작 자리', ...
                 'TypeOptions', frm, 'Value', frm{2}, 'Evaluate', 'off');
@@ -834,6 +836,10 @@ mk.addParameter('Type', 'checkbox', 'Name', 'vrx_teleport', 'Prompt', 'VRX: 시�
                 'Value', 'on', 'Evaluate', 'off');
 mk.addParameter('Type', 'checkbox', 'Name', 'gcs_on', 'Prompt', 'GCS 창 (위성지도 · 모드 · 실시간 플롯 D4~D7, 모니터링 전용)', ...
                 'Value', 'on', 'Evaluate', 'off');   % 2026-12-07 P5
+mk.addParameter('Type', 'checkbox', 'Name', 'llm_on', 'Prompt', '가산 F1 — LLM 임무 지시 (출발 전 한 번, AI=1 bash run_all.sh 일 때. 안 되면 아래 설정값 그대로)', ...
+                'Value', 'off', 'Evaluate', 'off');  % 2026-12-07 F1
+mk.addParameter('Type', 'edit', 'Name', 'llm_text', 'Prompt', 'LLM 임무 지시문 (도킹 표식 · 탐색 · 시작 구간)', ...
+                'Value', '도킹은 빨간 세모 베이에 하고, 탐색은 규정대로 해', 'Evaluate', 'off');
 mk.Display = ['disp([''텀프로젝트 설정'' char(10) ''(더블클릭)'' char(10) char(10) ' ...
               '''도킹: '' dock_bay char(10) ''RL: '' rl_mode char(10) ''RL 도킹 시작: '' rl_dock_from char(10) ''시작: '' start_seg])'];
 mk.IconOpaque = 'opaque';
@@ -1286,7 +1292,9 @@ c = strjoin({
 '    turns = 0; acc_out = 0; armed = 0;'
 '    return'
 'end'
-'tol = 0.3*rd;'
+'%  세기 시작: 부표에서 rd ± 0.6 rd (5 m 면 2 ~ 8 m) 안에 들면. 2026-12-08 — 0.3 rd (3.5 ~ 6.5 m) 였는데 선회 속력 1.5 m/s 에서'
+'%  실제 반경이 6.5 ~ 7.2 m 라 Simulink 가 조금만 밀려도 (k 1.07) 세기가 안 시작돼 빨강을 계속 돎. 바퀴는 부표 중심을 돈 각이라 반경과 무관'
+'tol = 0.6*rd;'
 'if armed_prev < 0.5'
 '    acc_out = 0;'
 '    if abs(r - rd) <= tol'
@@ -1323,11 +1331,16 @@ c = strjoin({
 '%   q(13) > 0.5 (RL 도킹 · 다 들어가면 위치제어, 2026-12-01): RL 이 안 몰 때 선미 두 모서리가 입구선 22.5 + q(14)'
 '%     을 넘고 베이 안이면 단계 3 — 감속 전진 (약한 게인) 을 건너뛰고 정지점에서 전체 게인으로 버티며 선수 정렬.'
 '%     정지점 북 q(1) = 26 → 뱃머리가 뒷벽 29.8 에서 1.35 m. 더 깊이 들어와 있으면 뒤로 물러난다'
-'%   st = [phase; t_hold; mode_prev; RL 없이 지난 시간]'
+'%   옆걸음 마무리 (q(18) > 0.5, B3 — 2026-12-07 사용자 "RL 접근 + 옆걸음 마무리"):'
+'%     접근점 = 선회점 (북 q(19) · 동 베이 중심). RL 이 북 q(19) − 0.5 까지 몰면 Allow 가 끄고'
+'%     6 선회점에 버티며 선수를 q(20) (서향) 으로 · 7 선수각을 묶은 채 기준점을 q(21) m/s 로 북쪽 정지점까지'
+'%     밀어 순수 옆걸음 (OuterLoop 가 v_cmd 만 냄) · 3 베이 안 정지. 탈출 4 는 같은 길을 옆걸음으로 되돌아 나옴'
+'%   st = [phase; t_hold; mode_prev; RL 없이 지난 시간; 옆걸음 기준점 북]'
 'xb = q(1);  yb = yb_sel;  pd = q(3);  La = q(4);'
 'Rd = q(5);  Rs = q(6);  Ub = q(7);  Rb = q(8);'
 'Th = q(9);  Rx = q(10); Ts = q(11); frm = q(12);'
-'ph = ph_prev(1);  th = ph_prev(2);  mp = ph_prev(3);  tn = ph_prev(4);'
+'sw = q(18) > 0.5;  psw = q(20);  Usw = q(21);  Rsw = q(22);'
+'ph = ph_prev(1);  th = ph_prev(2);  mp = ph_prev(3);  tn = ph_prev(4);  rr = ph_prev(5);'
 'm = round(mode);'
 'if m ~= mp && m == 4'
 '    ph = 0;  th = 0;  tn = 0;'
@@ -1342,6 +1355,9 @@ c = strjoin({
 'end'
 'ax = xb - La*cos(pd);'
 'ay = yb - La*sin(pd);'
+'if sw'
+'    ax = q(19);  ay = yb;'
+'end'
 'if m == 4 && frm > 1.5 && ph > 1.5 && ph < 2.5 && tn > 3 && x_n < ax - 1'
 '    ph = 0;'
 'end'
@@ -1372,7 +1388,13 @@ c = strjoin({
 '    elseif ph < 1.5'
 '        x_ref = ax;  y_ref = ay;  psi_dock = pd;  gate_d = 1;'
 '        e = atan2(sin(pd - psi), cos(pd - psi));'
-'        if abs(e) < 5*pi/180 && abs(u) < 0.2, ph = 2; end'
+'        if abs(e) < 5*pi/180 && abs(u) < 0.2'
+'            if sw'
+'                ph = 6;  th = 0;'
+'            else'
+'                ph = 2;'
+'            end'
+'        end'
 '    elseif ph < 2.5'
 '        x_ref = xb;  y_ref = yb;  psi_dock = pd;'
 '        db = sqrt((xb - x_n)^2 + (yb - y_n)^2);'
@@ -1386,8 +1408,38 @@ c = strjoin({
 '            %  멀리서 정지점으로 곧장 밀면 WP1 부표 · 칸막이로 간다. 3 s 지나면 위에서 단계 0 으로'
 '            x_ref = x_n;  y_ref = y_n;  psi_dock = psi;  gate_d = 1;'
 '        end'
+'        if sw && rl_ok < 0.5 && x_n > ax - 1.5'
+'            %  옆걸음 마무리 — RL 이 선회점 앞까지 몰았음 (Allow 가 넘겨받음) → 선회점에 버티며 선수 돌리기'
+'            ph = 6;  th = 0;  x_ref = ax;  y_ref = ay;  psi_dock = pd;  gate_d = 1;'
+'        end'
+'    elseif ph > 5.5 && ph < 6.5'
+'        %  6 선회점에 버팀. 선회점보다 0.2 m 넘게 북쪽이거나 (선수가 입구선에 가까움) 베이 중심 줄에서 1 m 넘게'
+'        %  어긋나 있으면 (돌 때 입구 벽 끝에 가까움) 북향 그대로 선회점으로 옮긴 뒤에 돌린다'
+'        x_ref = ax;  y_ref = ay;  psi_dock = psw;  gate_d = 1;'
+'        if x_n > ax + 0.2 || abs(y_n - ay) > 1.0'
+'            psi_dock = pd;'
+'        end'
+'        e = atan2(sin(psw - psi), cos(psw - psi));'
+'        if abs(e) < 3*pi/180 && sqrt((ax - x_n)^2 + (ay - y_n)^2) < Rsw && spd < 0.1'
+'            th = th + Ts;'
+'        else'
+'            th = 0;'
+'        end'
+'        if th >= 1'
+'            ph = 7;  th = 0;  rr = x_n;'
+'        end'
+'    elseif ph > 6.5'
+'        %  7 순수 옆걸음 — 선수각 psw 고정, 기준점만 북으로 Usw m/s. 선체 좌표로는 옆 (+v) 만 남는다'
+'        rr = min(rr + Usw*Ts, xb);'
+'        x_ref = rr;  y_ref = yb;  psi_dock = psw;  gate_d = 1;'
+'        if rr >= xb && abs(xb - x_n) < 0.3 && spd < Ub'
+'            ph = 3;  th = 0;'
+'        end'
 '    else'
 '        x_ref = xb;  y_ref = yb;  psi_dock = pd;  gate_d = 1;'
+'        if sw'
+'            psi_dock = psw;'
+'        end'
 '        if spd < 0.1'
 '            th = th + Ts;'
 '        else'
@@ -1398,16 +1450,21 @@ c = strjoin({
 'elseif m == 5'
 '    %  단계 4 후진 (선수각 유지) → 접근점 Rx 안이면 단계 5 제자리 선회: 접근점에 버티며 선수를'
 '    %  ToSearch 첫 점 (q(15), q(16)) 쪽으로 — 도크 남쪽에서 서쪽이라 좌현. 차가 q(17) 안이면 끝 (2026-12-02 사용자)'
-'    if m ~= mp, ph = 4; end'
+'    %  옆걸음 마무리면 단계 4 도 옆걸음 — 선수각 psw 를 묶고 기준점을 남으로 Usw m/s. 선회점 + 0.2 m 보다 남쪽이어야 선회'
+'    if m ~= mp, ph = 4;  rr = x_n; end'
 '    x_ref = ax;  y_ref = ay;  psi_dock = pd;  gate_d = 0.5;'
-'    if ph < 4.5 && sqrt((ax - x_n)^2 + (ay - y_n)^2) < Rx, ph = 5; end'
+'    if sw && ph < 4.5'
+'        rr = max(rr - Usw*Ts, ax);'
+'        x_ref = rr;  psi_dock = psw;  gate_d = 1;'
+'    end'
+'    if ph < 4.5 && sqrt((ax - x_n)^2 + (ay - y_n)^2) < Rx && (~sw || x_n < ax + 0.2), ph = 5; end'
 '    if ph > 4.5'
 '        psi_dock = atan2(q(16) - y_n, q(15) - x_n);'
 '        if abs(atan2(sin(psi_dock - psi), cos(psi_dock - psi))) < q(17), exit_done = 1; end'
 '    end'
 'end'
 'phase = ph;'
-'st = [ph; th; m; tn];'
+'st = [ph; th; m; tn; rr];'
 }, newline);
 end
 
@@ -1506,6 +1563,7 @@ c = strjoin({
 '        sn = x_n - 2.45*c - 1.23*abs(s);   % 선미 두 모서리 중 남쪽 것의 북 좌표'
 '        if sn > 22.5 + dock_guard(5) && abs(y_n - yb) < 4, bad = true; end'
 '    end'
+'    if dock_guard(6) > 0.5 && x_n > dock_guard(7), bad = true; end   % 옆걸음 마무리 — 선회점 앞에서 위치제어로 (B3, 2026-12-07)'
 '    if rdy > 0.5 && rl_prev > 0.5 && bad, g4 = 1; end'
 'end'
 '%  게이트 — 부표 여유는 모든 게이트를 기록, 감시는 gate_guard_k 게이트만'
@@ -1549,7 +1607,7 @@ c = strjoin({
 '    if g1 > 0.5 && x_n > gn + gate_guard(5), g1 = 0; end'
 'end'
 'grd = max(g1, g4);'
-'ok = (m == 1 && rl_use(1) > 0.5 && g1 < 0.5) || (m == 4 && rl_use(2) > 0.5 && rdy > 0.5 && t4 < rl_dock_T && g4 < 0.5);'
+'ok = (m == 1 && rl_use(1) > 0.5 && g1 < 0.5) || (m == 4 && rl_use(2) > 0.5 && rdy > 0.5 && t4 < rl_dock_T && g4 < 0.5 && ph_prev(1) < 5.5);'
 'allow = rl_mode >= 2 && ok;'
 'st = [t4; rdy; g4; g1; gn; tst];'
 }, newline);
@@ -1754,7 +1812,7 @@ function c = searchDirCode()
 c = strjoin({
 'function [dir, src, seen_c, st] = SearchDir(x_n, y_n, psi, mode, blob, st_prev, search_c, search_dir, blob_tol_deg, blob_max_dist, blob_min_area, blob_min_ratio, Ts)'
 '%#codegen'
-'%  탐색 선회 방향을 카메라 색 판정으로 정한다 (P2, 규정 5.2(6): 빨강·초록 우현 · 노랑 좌현).'
+'%  탐색 선회 방향을 카메라 색 판정으로 정한다 (P2, 규정 5.2(6): 빨강·초록 우현 · 노랑 좌현 — search_dir 표, LLM 지시가 있으면 그것).'
 '%  blob = [새 메시지; 색 코드 1빨강 2초록 3노랑; 상대방위 deg (우현 +); 면적 px]'
 '%  목표 부표(모드 6·7 빨강 · 8 초록 · 9 노랑)의 지도 방위와 관측 방위가 blob_tol_deg 안이고'
 '%  가깝고(blob_max_dist) 충분히 크면(blob_min_area, 그리고 거리에서 기대한 크기의 blob_min_ratio 배 이상) 그 색을 확정한다.'
@@ -1793,11 +1851,7 @@ c = strjoin({
 'end'
 'kk = max(k, 1);'
 'if k > 0 && lat(kk) > 0.5'
-'    if lat(kk) > 2.5'
-'        dir = -1;'
-'    else'
-'        dir = 1;'
-'    end'
+'    dir = search_dir(min(max(round(lat(kk)), 1), 3));   % 확정한 색 (1 빨강 · 2 초록 · 3 노랑) 의 방향 — 기본은 규정 [+1 +1 -1], LLM 지시가 있으면 그것 (2026-12-08)'
 '    src = 1;'
 'else'
 '    dir = search_dir(kk);'

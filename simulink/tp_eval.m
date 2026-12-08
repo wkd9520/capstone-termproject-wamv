@@ -115,6 +115,31 @@ else
     S.dock_time = t(i5) - t(i4(1));
 end
 
+%% 4-1. 순수 옆걸음 (B3) — 옆걸음 단계 (mode 4 · dock_phase 7) 에서
+%      자세오차 ≤ 5° (2점) · 최대 |u| ≤ 0.25 m/s (2점) · |v| > 0.3 m/s 가 2 s 이상 연속 (2점)
+S.b3 = [NaN NaN NaN];  S.b3_pts = 0;
+if any(strcmp(col, 'dock_phase'))
+    jw = md == 4 & round(c('dock_phase')) == 7;
+    fprintf('\n[순수 옆걸음 B3]  (옆걸음 단계 %.1f s)\n', sum(jw) * median(diff(t)));
+    if any(jw)
+        epsi = max(abs(rad2deg(angle(exp(1i*(c('psi_ref') - psi))))) .* jw);
+        umax = max(abs(u) .* jw);
+        fast = jw & abs(v) > 0.3;
+        run_ = 0;  best = 0;  dt = median(diff(t));
+        for i = 1:numel(fast)
+            if fast(i), run_ = run_ + dt; else, run_ = 0; end
+            best = max(best, run_);
+        end
+        S.b3 = [epsi umax best];
+        p3 = [epsi <= 5, umax <= 0.25, best >= 2];
+        S.b3_pts = 2 * sum(p3);
+        fprintf('  자세오차 최대 %.2f° %s · 최대 |u| %.3f m/s %s · |v|>0.3 연속 %.1f s %s → %d / 6 점\n', ...
+                epsi, ok(p3(1)), umax, ok(p3(2)), best, ok(p3(3)), S.b3_pts);
+    else
+        fprintf('  옆걸음 단계 없음 (전진 접안) → 0 / 6 점\n');
+    end
+end
+
 %% 5. 탐색
 C = P('search_c');  dir = [1 1 -1];  cn = {'빨강', '초록', '노랑'};   % 규정 5.2(6) — 표 값이 아니라 규정과 비교
 fprintf('\n[탐색 선회]  (반경 %g m, 빨강·초록 시계 · 노랑 반시계)\n', P('search_rd'));

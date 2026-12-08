@@ -6,7 +6,7 @@ function u = tp_settings(mdl)
 %   설정 블록을 MATLAB 에서 바꾸려면 (블록 더블클릭과 같음):
 %   >> set_param('TP_vrx/설정', 'dock_bay', '3 동쪽 — 빨강 삼각형')
 %   >> set_param('TP_vrx/설정', 'rl_gate', 'off', 'T_end', '300')
-%   이름: dock_bay · rl_mode · rl_gate · rl_dock · dock_guard_on · dock_in_on · gate_guard_on · rl_recover · gate_psi_k · gate_u_k · dock_psi_k · dock_u_k · wp_psi_k · wp_u_k · turn_psi_k · turn_u_k · turn_u · gate_sway · wp1_aim · rl_dock_from · rl_dock_T · T_end · avoid_on · avoid_u · avoid_sway · start_seg · vrx_teleport · gcs_on
+%   이름: dock_bay · rl_mode · rl_gate · rl_dock · dock_guard_on · dock_in_on · gate_guard_on · rl_recover · gate_psi_k · gate_u_k · dock_psi_k · dock_u_k · wp_psi_k · wp_u_k · turn_psi_k · turn_u_k · turn_u · gate_sway · wp1_aim · dock_sway · rl_dock_from · rl_dock_T · T_end · avoid_on · avoid_u · avoid_sway · start_seg · vrx_teleport · gcs_on · llm_on · llm_text
 u = struct();
 mdl = char(mdl);
 blk = [mdl '/설정'];
@@ -27,6 +27,8 @@ if any(strcmp(names, 'gate_guard_on')), u.gate_guard_on = on('gate_guard_on'); e
 if any(strcmp(names, 'dock_in_on')),    u.dock_in_on = on('dock_in_on'); end   % 2026-12-01
 if any(strcmp(names, 'rl_recover')),    u.rl_recover = on('rl_recover'); end   % 2026-12-01
 if any(strcmp(names, 'wp1_aim')),       u.wp1_aim = on('wp1_aim'); end      % 2026-12-02
+if any(strcmp(names, 'dock_sway')),     u.dock_sway = on('dock_sway'); end  % 2026-12-07 (B3)
+if any(strcmp(names, 'llm_on')),        u.llm_on = on('llm_on');  u.llm_text = G('llm_text'); end   % 2026-12-07 (F1)
 if any(strcmp(names, 'start_seg')),     u.start_seg = sscanf(G('start_seg'), '%d', 1); end   % 2026-12-01 (P6)
 if any(strcmp(names, 'avoid_on')),      u.avoid_on = on('avoid_on'); end    % 2026-12-01 (P6)
 if any(strcmp(names, 'avoid_sway')),    u.avoid_sway = on('avoid_sway'); end    % 2026-12-01 (P6)

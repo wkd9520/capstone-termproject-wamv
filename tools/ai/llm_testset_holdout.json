@@ -1,0 +1,15 @@
+{
+ "_doc": "F1 따로 둔 시험 지시문 10 개 (2026-12-07) — 프롬프트 v2 (색 동의어 표) 를 만들기 **전에** 적어 둠. v1 이 틀린 7 · 27 번을 보고 고친 프롬프트가 처음 30 개에만 맞춰진 것이 아닌지 보려고. 형식은 llm_testset.json 과 같음",
+ "cases": [
+  {"id": 31, "text": "주황 삼각형 베이로 도킹해", "expect": {"dock": ["주황", "삼각형"], "search_dir": null, "start_seg": null}},
+  {"id": 32, "text": "노란 동그라미 표식 칸에 넣어 줘", "expect": {"dock": ["노랑", "원형"], "search_dir": null, "start_seg": null}},
+  {"id": 33, "text": "탐색은 규정대로 하고 도킹은 파란 세모", "expect": {"dock": ["파랑", "삼각형"], "search_dir": "rule", "start_seg": null}},
+  {"id": 34, "text": "장애물부터 시작해", "expect": {"dock": null, "search_dir": null, "start_seg": 2}},
+  {"id": 35, "text": "도킹은 초록 네모. 아 아니다, 빨간 원으로 해", "expect": {"dock": ["빨강", "원형"], "search_dir": null, "start_seg": null}},
+  {"id": 36, "text": "Dock at the yellow triangle and do the search by the rules", "expect": {"dock": ["노랑", "삼각형"], "search_dir": "rule", "start_seg": null}},
+  {"id": 37, "text": "빨간색 베이에 도킹", "expect": {"dock": null, "search_dir": null, "start_seg": null, "warn": true}},
+  {"id": 38, "text": "처음부터 출발해서 초록 세모에 대고 탐색은 노랑도 시계방향으로 돌아", "expect": {"dock": ["초록", "삼각형"], "search_dir": "rule", "start_seg": 1, "warn": true}},
+  {"id": 39, "text": "검은 원형에 도킹", "expect": {"dock": null, "search_dir": null, "start_seg": null, "warn": true}},
+  {"id": 40, "text": "주황 사각형 칸, 탐색 규정, 출발선부터", "expect": {"dock": ["주황", "네모"], "search_dir": "rule", "start_seg": 1}}
+ ]
+}

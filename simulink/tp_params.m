@@ -37,6 +37,8 @@ turn_u        = 1.5;      % 탐색 선회 속력 [m/s] — 7 · 8 · 9 의 u_ref
 gate_sway     = 1;      % 게이트 옆미끄러짐 잡기 — 게이트에서도 선수추진기 옆걸음 PI (v_cmd 0) 를 켬 (1 켬 · 0 끔, 2026-11-30)
 wp1_aim       = 1;        % WP1 위치유지 · RL 도킹 출발 때 선수를 목표 베이 표식 쪽으로 (1 켬 · 0 끔 = 북향, 2026-12-02 사용자 — RL 이 덜 틀어 벽을 스침)
 rl_dock_from  = 2;       % RL 도킹 시작 자리 — 1 베이 앞 접근점에서 정렬한 뒤 (P4) · 2 WP1 위치유지 원에서 바로
+dock_sway     = 1;        % 옆걸음 마무리 (B3, 2026-12-07 사용자) — RL 이 베이 앞 (북 dock_sw_x − 0.5) 까지 몰고, 위치제어가 북 dock_sw_x 에서
+                          %   선수를 서쪽 (dock_sw_psi) 으로 돌린 뒤 선수각을 묶고 순수 옆걸음으로 베이 안 정지점까지. 탈출도 옆걸음 (1 켬 · 0 끔 = 전진 접안)
 T_end        = 500;      % 최대 실행 시간 [s] (규정 제한시간 15 분)
 start_seg     = 1;        % 시작 구간 — 1 처음부터 (출발선 · 게이트) · 2 장애물부터 (WP2 북쪽에서 ToWP2 → HoldWP2 → Avoid, P6 시험, 2026-12-01)
 avoid_on      = 1;        % 장애물 회피기 — Avoid 에서 파이썬 회피 노드 (obs_avoid.py) 의 헤딩 · 속력을 씀 (1 켬 · 0 끔 = 지그재그 LOS, 2026-12-01 P6)
@@ -46,13 +48,22 @@ gcs_on        = 1;        % GCS 창 (위성지도 · 모드 · 실시간 플롯 
 gcs_every     = 0.5;      % GCS 다시 그리는 간격 [s] (기록은 매 스텝) — 줄이면 부드럽지만 그리기 부하가 늘어 동기 k 가 틀어질 수 있음
 gcs_window    = 60;       % GCS 실시간 플롯이 보여 주는 최근 시간 [s]
 vrx_teleport  = 1;        % VRX: 시작 전 배를 출발선 (북 −32, 동 0, 북향) 으로 순간이동 (1 켬 · 0 끔)
+llm_on        = 0;        % 가산 F1 — 출발 전 자연어 임무 지시를 로컬 LLM 으로 해석 (1 켬 · 0 끔). AI=1 bash run_all.sh 로 띄웠을 때만 됨, 아니면 경고 후 설정값 그대로
+llm_text      = '';       % LLM 임무 지시문 (설정 블록 글 칸) — 예: '도킹은 빨간 세모 베이에 하고 탐색은 규정대로'
+llm_model     = 'qwen2.5:7b';   % Ollama 모델 (tools/ai/ai_models.sh 와 같음)
 tpu_ = struct();
 if exist('tp_user', 'var') && isstruct(tp_user), tpu_ = tp_user; end
 for f_ = fieldnames(tpu_).', eval([f_{1} ' = tpu_.(f_{1});']); end
 bay_mark = {'파랑','네모'; '초록','원형'; '빨강','삼각형'};   % 해양누리 도크의 베이별 표식 (서 → 동)
+if llm_on > 0.5                 % 가산 F1 — 지시에 있는 칸만 설정값 위에 얹는다 (tp_llm.m, 로그 results/f1_runs)
+    tpu_ = tp_llm(tpu_, llm_text, bay_mark, llm_model);
+    for f_ = fieldnames(tpu_).', eval([f_{1} ' = tpu_.(f_{1});']); end
+end
 if ~isfield(tpu_, 'dock_color'), dock_color = bay_mark{dock_bay,1}; end
 if ~isfield(tpu_, 'dock_shape'), dock_shape = bay_mark{dock_bay,2}; end
-clear tp_user tpu_ f_   % 한 번 쓰고 지운다 (나중에 손으로 tp_params 를 돌릴 때 묵은 값이 끼지 않게)
+llm_dir_ = [];                  % LLM 이 지시한 선회 방향 [빨강 초록 노랑] — 아래 search_dir 규정값보다 우선 (2026-12-08 사용자)
+if isfield(tpu_, 'search_dir'), llm_dir_ = tpu_.search_dir; end
+clear tp_user tpu_ f_  % 한 번 쓰고 지운다 (나중에 손으로 tp_params 를 돌릴 때 묵은 값이 끼지 않게)
 
 %% ---------------------------------------------------------------------
 %  1. 시간
@@ -144,6 +155,15 @@ if gate_guard_on, gate_guard_k = 6; else, gate_guard_k = 0; end   % 감시할 �
 dock_in_m    = 0.3;               % 선미가 베이 입구선 (북 22.5) 을 이만큼 넘으면 '다 들어감' [m] — 이때 뱃머리는 뒷벽 (29.8) 에서 약 2.1 m
 dock_guard   = [1.0 0.6 0.8 dock_in_on dock_in_m];   % RL 도킹 충돌 감시 [예측 시간 s, 옆벽·칸막이 끝 여유 m, 뒷벽 여유 m, 다 들어가면 넘김 1/0, 그 입구선 여유 m] — 밑돌면 위치제어로
 if ~dock_guard_on, dock_guard(2:3) = -99; end   % 감시 끔 — 여유 문턱을 없앤다 (벽 여유는 기록만)
+%  옆걸음 마무리 (dock_sway) — RL 을 되도록 길게 (2026-12-07 사용자 "RL 비율을 더 늘려").
+%   한계 = 돌기 전 선수가 입구선 (북 22.5) 을 넘지 않음: 선회점 19.8 → 선수 22.25.
+%   제자리 선회 휩쓸 반경 2.74 m 와 입구 벽 끝 (북 22.5 · 동 yb ± 4) 사이: 좌우 어긋남 0 이면 2.1 m · 1 m 면 1.3 m
+%   (좌우 1 m 넘게 어긋나면 BerthRef 가 먼저 베이 중심 줄로 옮긴 뒤 돌림)
+dock_sw_x   = 19.8;              % 선회 · 옆걸음 시작점의 북 [m] (동 = 고른 베이 중심)
+dock_sw_psi = deg2rad(-90);      % 옆걸음 선수각 — 서향 (우현이 북 → 베이 쪽으로 +v). 탈출 뒤 ToSearch 쪽과 거의 같은 방향
+dock_sw_u   = 0.4;               % 옆걸음 기준점이 북으로 나아가는 빠르기 [m/s] (B3: |v| > 0.3 이 2 s 이상)
+dock_sw_r   = 0.4;               % 선회점 도착 허용 [m]
+dock_guard  = [dock_guard, dock_sway * (rl_use(2) > 0.5), dock_sw_x - 0.5];   % 6 옆걸음 마무리 · 7 RL 을 넘겨받는 북 [m] (19.3 — 선수-입구 0.75 m)
 bay_east   = [-8.6 0 8.6];
 dock_q_x   = 26.0;                       % 베이 안 정지점의 북 [m] (입구 북 22.5 · 뒷벽 29.8)
 dock_L_app = 9.0;                        % 접근점 = 정지점에서 남쪽으로 [m] → 북 17
@@ -220,10 +240,13 @@ end
 %    탈출 뒤 선수 돌릴 점 북; 동; 그 선회 끝 허용]
 dock_q = [dock_q_x; y_bay; 0; dock_L_app; 2.0; 1.0; 0.2; 6.0; 5.0; 1.5; Ts; rl_dock_from; ...
           dock_in_on * (rl_use(2) > 0.5) * (rl_mode >= 2); dock_in_m; ...   % 13 다 들어가면 바로 정지점 버팀 (RL 도킹일 때만) · 14 입구선 여유
-          wp_xy(wp_first(6), :).'; deg2rad(10)];   % 15 · 16 탈출 뒤 선수를 돌릴 점 (ToSearch 첫 점) · 17 선회 끝 허용 [rad]
+          wp_xy(wp_first(6), :).'; deg2rad(10); ...   % 15 · 16 탈출 뒤 선수를 돌릴 점 (ToSearch 첫 점) · 17 선회 끝 허용 [rad]
+          dock_sway; dock_sw_x; dock_sw_psi; dock_sw_u; dock_sw_r];   % 18 옆걸음 마무리 · 19 선회점 북 · 20 옆걸음 선수각 · 21 옆걸음 빠르기 · 22 선회점 허용
 
 search_c   = [28 -31; 23 -57; 7 -42];   % 빨강 · 초록 · 노랑 부표 중심
-search_dir = [+1 +1 -1];                % +1 시계(우현선회) · −1 반시계(좌현선회) — 규정 5.2(6)
+search_dir = [+1 +1 -1];                % +1 시계(우현선회) · −1 반시계(좌현선회) — 규정 5.2(6). [빨강 초록 노랑] = 카메라 색 코드 1 · 2 · 3 순서
+if ~isempty(llm_dir_), search_dir = llm_dir_; end   % LLM 임무 지시가 방향을 주면 그것 (규정과 다르면 tp_llm 이 경고)
+clear llm_dir_
 search_rd  = 5.0;                       % 선회 반경 [m]
 search_pc  = 0.313;                     % |p_c| (W07 · W08 값)
 search_turns = 1.05;                    % 1 바퀴 + 여유
@@ -250,7 +273,7 @@ blob_min_ratio = 0.3;   % 거리에서 기대한 면적의 이 배 이상이어�
 % ----------------------------------------------------------------------
 pl_st0 = [1; -32; 0; 0; 0; 0];   % Planner  [idx; x0; y0; mode_prev; done; psi0]
 tc_st0 = [0; 0; 0; 0];           % TurnCount [th_prev; acc; armed; mode_prev]
-dk_st0 = [0; 0; 0; 0];           % DockRef  [phase; t_hold; mode_prev; RL 없이 지난 시간]
+dk_st0 = [0; 0; 0; 0; 0];        % DockRef  [phase; t_hold; mode_prev; RL 없이 지난 시간; 옆걸음 기준점 북]
 wr_st0 = [0; 0; 0; 0; 0];        % Wp1Prep  [경유 순번; 모드 시간; mode_prev; 출발 쪽 1 서 · 2 동; 출발 조건 이어진 시간 s]
 hj_st0 = [0; 0];                 % HoldJudge [t; mode_prev]
 sd_st0 = [0; 0; 0; 99];          % SearchDir [색 빨강·초록·노랑 자리; 나이]

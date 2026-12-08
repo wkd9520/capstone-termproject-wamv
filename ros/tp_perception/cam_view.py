@@ -5,14 +5,21 @@
   - 도킹 표식: placard_judge.find_placards (같은 띠 · 거르기)  → 색 + 모양 (TRI · CIR · SQR), 지정 표식은 굵게 TARGET
   - 탐색 부표: search_color 의 색 범위 · 가장 큰 덩어리 규칙   → 빨강 · 초록 · 노랑 상자, 가장 큰 것에 SEARCH
   - 위 띠 글: 현재 mode (Stateflow 이름) · 도킹 목표 · Simulink 가 받는 판정 (/tp/dock/placard · /tp/search/blob)
+  - 가산 F2 VLM (AI=1, vlm_judge 가 /tp/vlm/view 를 낼 때만, 2026-12-08):
+      자홍 꺾쇠 상자 = VLM 이 본 표식 (VLM 이 돌려준 bbox 그대로) · 지정 표식은 VLM TARGET
+      VLM 에 묻는 동안 표식 띠를 훑는 자홍 세로줄 + 테두리 · 확정하면 초록 테두리와 VLM CONFIRMED
+      셋째 줄 = VLM 상태 (모델 · 몇 번째 · 걸린 시간 · 이어 본 수 · OpenCV 대체 여부)
+      VLM 이 판정하는 동안 (mode 2 · 3) OpenCV 표식 상자는 가늘게 'cv' 로만 (판정은 VLM 이 냄)
 OpenCV 글꼴에 한글이 없어 화면 글은 영문이다.
 
   python3 cam_view.py [--rate 5] [--scale 1.5] [--snap /tmp/cam.png]   창에서 q · Esc 로 닫음 (노드도 끝남)
   tools/vrx_up.sh 가 가제보와 같이 띄운다 (끄려면 CAM_VIEW=0 bash tools/vrx_up.sh)
 """
 import argparse
+import json
 import os
 import sys
+import time
 
 import cv2
 import numpy as np
@@ -21,7 +28,8 @@ from cv_bridge import CvBridge
 from geometry_msgs.msg import Point
 from rclpy.node import Node
 from sensor_msgs.msg import CameraInfo, Image
-from std_msgs.msg import Int32
+from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy
+from std_msgs.msg import Int32, String
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import placard_judge as pj  # noqa: E402  (표식 찾기 · 거르기 값)
@@ -34,6 +42,21 @@ EN = {'빨강': 'RED', '초록': 'GREEN', '파랑': 'BLUE', '노랑': 'YELLOW', 
 BGR = {'빨강': (0, 0, 255), '초록': (0, 200, 0), '파랑': (255, 90, 0), '노랑': (0, 220, 255), '주황': (0, 140, 255)}
 SEARCH_KO = {1: '빨강', 2: '초록', 3: '노랑'}
 WIN = 'TP camera (q: close)'
+VLM_VIEW = '/tp/vlm/view'   # vlm_judge.VIEW 와 같음
+VLM_QOS = QoSProfile(reliability=ReliabilityPolicy.RELIABLE, history=HistoryPolicy.KEEP_LAST, depth=1,
+                     durability=DurabilityPolicy.TRANSIENT_LOCAL)
+VLM_COL = (255, 0, 255)      # 자홍 — VLM 이 그린 것
+VLM_MODES = (2, 3)           # vlm_judge --modes 기본 (HoldWP1 · ToDock)
+VLM_HOLD = 8.0               # VLM 상자를 이만큼 [s] 남김 (VLM 은 1 ~ 3 s 전 화면을 봄 — 위치유지 중이라 거의 같은 자리)
+
+
+def corner_box(img, x1, y1, x2, y2, col, th=2):
+    """꺾쇠 상자 (OpenCV 판정의 네모 상자와 구별)."""
+    x1, y1, x2, y2 = int(x1), int(y1), int(x2), int(y2)
+    L = max(6, int(0.3 * min(x2 - x1, y2 - y1)))
+    for (px, py, dx, dy) in ((x1, y1, 1, 1), (x2, y1, -1, 1), (x1, y2, 1, -1), (x2, y2, -1, -1)):
+        cv2.line(img, (px, py), (px + dx * L, py), col, th, cv2.LINE_AA)
+        cv2.line(img, (px, py), (px, py + dy * L), col, th, cv2.LINE_AA)
 
 
 def largest_box(hsv, ranges, min_area):
@@ -76,12 +99,24 @@ class CamView(Node):
         self.create_subscription(Int32, pj.TARGET, self.on_target, 10)
         self.create_subscription(Point, pj.OUT, lambda m: setattr(self, 'pl', m), 10)
         self.create_subscription(Point, sc.OUT, lambda m: setattr(self, 'blob', m), 10)
+        self.vlm = None   # vlm_judge 의 마지막 상태 (AI=1 일 때만 옴)
+        self.vlm_box = None   # 마지막으로 상자를 낸 상태 (asking 동안에도 앞 상자를 남김)
+        self.create_subscription(String, VLM_VIEW, self.on_vlm, VLM_QOS)
         self.create_timer(1.0 / a.rate, self.tick)
         cv2.namedWindow(WIN, cv2.WINDOW_NORMAL)
         self.closed = False
 
     def on_info(self, m):
         self.k = (float(m.k[0]), float(m.k[2]))
+
+    def on_vlm(self, m):
+        try:
+            d = json.loads(m.data)
+        except ValueError:
+            return
+        self.vlm = d
+        if 'items' in d:
+            self.vlm_box = d
 
     def on_target(self, m):
         c, s = divmod(int(m.data), 10)
@@ -106,10 +141,14 @@ class CamView(Node):
                 cv2.line(img, (x0, yy), (min(x0 + 8, w), yy), (170, 170, 170), 1)
         cv2.line(img, (w // 2, 0), (w // 2, h), (150, 150, 150), 1)
 
-        #  탐색 부표 — 색마다 가장 큰 덩어리 (search_color 규칙)
+        V = self.vlm
+        now = time.time()
+        vlm_on = V is not None and V.get('state') != 'off' and self.mode in VLM_MODES   # 지금 VLM 이 베이 판정을 냄
+
+        #  탐색 부표 — 색마다 가장 큰 덩어리 (search_color 규칙). VLM 이 베이를 고르는 동안은 안 그림 (표식 색을 부표로 잡아 글이 겹침)
         hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
         boxes = {}
-        for code, (_, ranges) in sc.COLORS.items():
+        for code, (_, ranges) in ({} if vlm_on else sc.COLORS).items():
             b = largest_box(hsv, ranges, self.a.search_min_area)
             if b is not None:
                 boxes[code] = b
@@ -123,6 +162,11 @@ class CamView(Node):
 
         #  도킹 표식 — placard_judge 와 같은 찾기, 지정 표식은 굵게
         for b in pj.find_placards(bgr, self.pa):
+            if vlm_on:      # 판정은 VLM 이 냄 — OpenCV 상자는 참고로만 가늘게
+                x, y, bw, bh = b['x'], b['y'], b['w'], b['h']
+                cv2.rectangle(img, (x, y), (x + bw, y + bh), (160, 160, 160), 1)
+                label(img, 'cv', x + 2, y + 12, (160, 160, 160), 0.35)
+                continue
             hit = (b['색'], b['모양']) == self.target
             col = BGR.get(b['색'], (255, 255, 255))
             x, y, bw, bh = b['x'], b['y'], b['w'], b['h']
@@ -130,6 +174,48 @@ class CamView(Node):
             tag = f'{EN[b["색"]]} {EN.get(b["모양"], "?")} {brg(b["u"]):+.0f}deg'
             label(img, ('TARGET ' if hit else '') + tag, x, max(14, y - 6), (255, 255, 255) if hit else col,
                   0.5 if hit else 0.42, 2 if hit else 1)
+
+        #  가산 F2 VLM — VLM 이 본 상자 · 묻는 중 훑는 줄 · 확정 테두리
+        vtxt = None
+        if V is not None:
+            st = V.get('state', '-')
+            B = self.vlm_box
+            if B is not None and now - B.get('t_img', 0) < VLM_HOLD and self.mode in VLM_MODES:
+                for it in B.get('items', []):
+                    x1, y1, x2, y2 = it['box']
+                    hit = it.get('hit')
+                    corner_box(img, x1 - 4, y1 - 4, x2 + 4, y2 + 4, VLM_COL, 3 if hit else 2)
+                    label(img, 'VLM TARGET' if hit else 'VLM', int(x1) - 4, int(y1) - 10, VLM_COL,
+                          0.48 if hit else 0.42, 2 if hit else 1)
+                    label(img, f"{EN.get(it['color'], it['color'])} {EN.get(it['shape'], it['shape'])}",
+                          int(x1) - 4, int(y2) + 20, VLM_COL, 0.42, 1)
+            if st == 'asking' and self.mode in VLM_MODES:       # 묻는 중 — 표식 띠를 훑는 줄 + 깜빡이는 테두리
+                el = now - V.get('t', now)
+                y0, y1 = int(h * self.pa.sky_cut), int(h * self.pa.water_cut)
+                xs = int((el * 0.8 % 1.0) * w)
+                ov = img.copy()
+                cv2.rectangle(ov, (max(0, xs - 40), y0), (xs, y1), VLM_COL, -1)
+                img = cv2.addWeighted(ov, 0.25, img, 0.75, 0)
+                cv2.line(img, (xs, y0), (xs, y1), VLM_COL, 2)
+                if int(el * 2) % 2 == 0:
+                    cv2.rectangle(img, (2, 46), (w - 3, h - 3), VLM_COL, 3)
+                vtxt = f"VLM {V.get('model')}: ANALYZING #{V.get('n')}  {el:.1f}s  (seen {V.get('cnt', 0)}/{V.get('confirm')})"
+            elif st == 'confirmed':
+                if self.mode in VLM_MODES:
+                    cv2.rectangle(img, (2, 46), (w - 3, h - 3), (0, 220, 0), 3)
+                vtxt = (f"VLM {V.get('model')}: CONFIRMED {EN.get(V['target'][0])} {EN.get(V['target'][1])} "
+                        f"{V.get('bearing'):+.1f}deg  ({V.get('cnt')}/{V.get('confirm')}, {V.get('sec')}s) -> bay pick")
+            elif st == 'seen':
+                vtxt = (f"VLM {V.get('model')}: #{V.get('n')} {V.get('sec')}s  {len(V.get('items', []))} placards  "
+                        f"target {'seen' if V.get('bearing') is not None else 'not seen'} ({V.get('cnt')}/{V.get('confirm')})")
+            elif st == 'fallback':
+                vtxt = f"VLM {V.get('model')}: no answer ({V.get('err')}) -> OpenCV fallback this frame"
+            elif st == 'loading':
+                vtxt = f"VLM {V.get('model')}: loading to GPU..."
+            elif st == 'ready':
+                vtxt = f"VLM {V.get('model')}: ready - picks the bay at WP1 (mode 2-3)"
+            elif st == 'off':
+                vtxt = f"VLM off ({V.get('err')}) - OpenCV picks the bay"
 
         #  위 띠 — mode · 목표 · Simulink 가 받는 판정
         m = self.mode
@@ -141,10 +227,13 @@ class CamView(Node):
             pls = f'{"MATCH" if pl.x < 1.5 else "COLOR-ONLY"} {pl.y:+.1f}deg'
         bl = self.blob
         bls = 'none' if bl is None or bl.x < 0.5 else f'{EN[SEARCH_KO.get(int(bl.x), "모름")]} {bl.y:+.1f}deg {bl.z:.0f}px'
-        cv2.rectangle(img, (0, 0), (w, 44), (30, 30, 30), -1)
+        cv2.rectangle(img, (0, 0), (w, 64 if vtxt else 44), (30, 30, 30), -1)
         label(img, f'mode {m} {mname}   dock target: {EN[self.target[0]]} {EN[self.target[1]]}', 8, 18,
               (255, 255, 255), 0.55)
-        label(img, f'/tp/dock/placard: {pls}    /tp/search/blob: {bls}', 8, 38, (200, 255, 200), 0.5)
+        src = '  (from VLM)' if vlm_on else ''
+        label(img, f'/tp/dock/placard: {pls}{src}    /tp/search/blob: {bls}', 8, 38, (200, 255, 200), 0.5)
+        if vtxt:
+            label(img, vtxt, 8, 58, VLM_COL if not vtxt.startswith('VLM off') else (0, 140, 255), 0.45)
 
         if self.a.scale != 1.0:
             img = cv2.resize(img, None, fx=self.a.scale, fy=self.a.scale)
