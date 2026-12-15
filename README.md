@@ -191,7 +191,7 @@ MATLAB 에서 바꾸려면 `set_param('TP_vrx/설정', 'dock_bay', '1 서쪽 —
 | 실시간 플롯 RMS | 헤딩 0.80° · 전진속도 0.053 m/s · 횡속도 (도킹) 0.053 m/s · 위치 (위치유지) 0.69 m |
 | 동기 점검 k | 1.007 ± 0.004 (0.9 ~ 1.08) |
 
-녹화: [Releases](https://github.com/wkd9520/capstone-termproject-wamv/releases/latest) — `full_mission_voice.mp4` (2026-12-15, 음성 · LLM · VLM 켠 판 — TTS 목소리로 임무 지시 · 시작 → 전 구간. 앞 17 s 음성 · LLM 카드는 원속, 주행은 4 배속, 1 분 54 초). 이 판: 게이트 6/6 · 베이 1 도킹 (여유 1.53 m) · 탐색 3/3 · 장애물 최소 여유 1.24 m · 종료 380.4 s · 접촉 0 · k 1.014 ([`docs/f3/runs/6_recording2`](docs/f3/runs/6_recording2)). 위 표의 5 판 (AI 끔) 영상은 Release 에서 이 영상으로 바꿨다.
+녹화: [Releases](https://github.com/wkd9520/capstone-termproject-wamv/releases/latest) — `full_mission_voice.mp4` (2026-12-15, 음성 · LLM · VLM 켠 판 — TTS 목소리로 임무 지시 · 시작 → 전 구간. 앞 17 s 음성 · LLM 카드는 원속, 주행은 4 배속, 1 분 54 초). 이 판: 게이트 6/6 · 베이 1 도킹 (여유 1.53 m) · 탐색 3/3 · 장애물 최소 여유 1.24 m · 종료 380.4 s · 접촉 0 · k 1.014 ([`docs/f3/runs/6_recording2`](docs/f3/runs/6_recording2)).
 
 **옆걸음 도킹 마무리 (B3, 2026-12-07)**
 - **흐름:** RL 이 WP1 에서 베이 앞 (선체 중심 북 19.3, 선수가 입구선에서 약 0.75 m 앞) 까지 몬다. 위치제어가 북 19.8 에서 선수를 서향 (−90°) 으로 돌린다. 그다음 선수각을 묶은 채 0.4 m/s 옆걸음으로 베이 안 (북 26) 에 들어가 멈추고, 같은 길을 옆걸음으로 나온다.
