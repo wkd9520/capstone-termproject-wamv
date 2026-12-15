@@ -1,0 +1,3 @@
+[stt] 모델 small (cpu) 올림 1.4 s — 포트 8765
+[stt] 1.65 s  logp -0.18  nospeech 0.002  | 도킹은 파란 네모, 선회는 규정대로.
+[stt] 1.16 s  logp -0.666  nospeech 0.03  | 시작.

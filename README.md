@@ -191,7 +191,7 @@ MATLAB 에서 바꾸려면 `set_param('TP_vrx/설정', 'dock_bay', '1 서쪽 —
 | 실시간 플롯 RMS | 헤딩 0.80° · 전진속도 0.053 m/s · 횡속도 (도킹) 0.053 m/s · 위치 (위치유지) 0.69 m |
 | 동기 점검 k | 1.007 ± 0.004 (0.9 ~ 1.08) |
 
-녹화 (5 판째): [Releases](https://github.com/wkd9520/capstone-termproject-wamv/releases/latest) — `full_mission_x1.mp4` · `full_mission_x4.mp4` · `gcs_x1.mp4`.
+녹화: [Releases](https://github.com/wkd9520/capstone-termproject-wamv/releases/latest) — `full_mission_voice.mp4` (2026-12-15, 음성 · LLM · VLM 켠 판 — TTS 목소리로 임무 지시 · 시작 → 전 구간. 앞 17 s 음성 · LLM 카드는 원속, 주행은 4 배속, 1 분 54 초). 이 판: 게이트 6/6 · 베이 1 도킹 (여유 1.53 m) · 탐색 3/3 · 장애물 최소 여유 1.24 m · 종료 380.4 s · 접촉 0 · k 1.014 ([`docs/f3/runs/6_recording2`](docs/f3/runs/6_recording2)). 위 표의 5 판 (AI 끔) 영상은 Release 에서 이 영상으로 바꿨다.
 
 **옆걸음 도킹 마무리 (B3, 2026-12-07)**
 - **흐름:** RL 이 WP1 에서 베이 앞 (선체 중심 북 19.3, 선수가 입구선에서 약 0.75 m 앞) 까지 몬다. 위치제어가 북 19.8 에서 선수를 서향 (−90°) 으로 돌린다. 그다음 선수각을 묶은 채 0.4 m/s 옆걸음으로 베이 안 (북 26) 에 들어가 멈추고, 같은 길을 옆걸음으로 나온다.
@@ -347,9 +347,9 @@ docs/evidence/       구간별 실험 기록 (판정 로그 · 그림)
 | 5 | 종료 스크립트 | [`stop.sh`](stop.sh) |
 | 6 | README | 이 파일 |
 | 7 | Simulink 화면 캡처 | [`docs/simulink/`](docs/simulink) — 최상위 · 유도 · 미션 · Stateflow · 제어 (위치 · 헤딩/속도) · 추력배분 · GCS |
-| 8 | GCS | [`simulink/tp_gcs.m`](simulink/tp_gcs.m) + 모델 `GCS` 상자 (Run 하면 뜸) · 녹화는 [Releases](https://github.com/wkd9520/capstone-termproject-wamv/releases/latest) — `gcs_x1.mp4` |
-| 9 | 연속 완주 녹화 | [Releases](https://github.com/wkd9520/capstone-termproject-wamv/releases/latest) (반복 시행 5 판째) — `full_mission_x1.mp4` (원속) · `full_mission_x4.mp4` (4 배속) |
-| 10 | 실시간 플롯 녹화 | GCS 창 오른쪽 네 칸 — [Releases](https://github.com/wkd9520/capstone-termproject-wamv/releases/latest) `gcs_x1.mp4` |
+| 8 | GCS | [`simulink/tp_gcs.m`](simulink/tp_gcs.m) + 모델 `GCS` 상자 (Run 하면 뜸) · 녹화는 [Releases](https://github.com/wkd9520/capstone-termproject-wamv/releases/latest) — `full_mission_voice.mp4` 오른쪽 아래 칸 |
+| 9 | 연속 완주 녹화 | [Releases](https://github.com/wkd9520/capstone-termproject-wamv/releases/latest) — `full_mission_voice.mp4` (전 구간 한 판, 주행 4 배속) |
+| 10 | 실시간 플롯 녹화 | GCS 창 오른쪽 네 칸 — [Releases](https://github.com/wkd9520/capstone-termproject-wamv/releases/latest) `full_mission_voice.mp4` 오른쪽 아래 칸 |
 | 11 | 반복 시행 집계표 | [`docs/runs/`](docs/runs/README.md) — 가제보 전 구간 6 판 (유효 5 판 모두 완주 · 접촉 0) |
 
 ---
