@@ -7,7 +7,7 @@
 - **인지** — ROS 2 파이썬 노드: 카메라 OpenCV, 라이다 점군 띠 스캔
 - **게이트 · 도킹** — RL 정책 (ONNX) 이 지령(속도 · 선회율)만 내고, PID 와 배분은 Simulink 가 한다
 - **도킹 마무리** — RL 이 베이 앞까지 몰면 위치제어가 서향으로 돌려 **순수 옆걸음**으로 넣고 뺀다 (B3)
-- **가산 (켜야 돎)** — F1 LLM 임무 지시 · F2 VLM 표식 판정 (`AI=1`, [`docs/f1`](docs/f1/README.md) · [`docs/f2`](docs/f2/README.md)) · F4 강화학습 ([`docs/f4`](docs/f4/README.md))
+- **가산 (켜야 돎)** — F1 LLM 임무 지시 · F2 VLM 표식 판정 (`AI=1`, Gemini API, [`docs/f1`](docs/f1/README.md) · [`docs/f2`](docs/f2/README.md)) · F3 음성 명령 (`VOICE=1`, [`docs/f3`](docs/f3/README.md)) · F4 강화학습 ([`docs/f4`](docs/f4/README.md))
 - **장애물** — VFH 회피기가 지령만 낸다
 
 ---
@@ -44,10 +44,10 @@
 | **기본 소계** | **100** | **100** |
 | F1 LLM | 15 | 15 |
 | F2 VLM | 15 | 15 |
-| F3 음성 | 10 | 0 |
+| F3 음성 | 10 | 10 |
 | F4 강화학습 | 10 | 10 |
-| **가산 소계** | **50** | **40** |
-| **총점** | **150** | **140** |
+| **가산 소계** | **50** | **50** |
+| **총점** | **150** | **150** |
 
 ---
 
@@ -62,7 +62,7 @@ bash run_all.sh            # 월드 · 배 · 인지 노드 (Git Bash 또는 WSL
 2. `TP_vrx` 를 열고 **Run (▶)** 을 누른다.
 3. 끌 때는 `run_all.sh` 창에서 **Ctrl+C**, 또는 다른 창에서 `bash stop.sh` 를 친다. `gz sim` 까지 꺼진다.
 
-가산 LLM · VLM 은 **기본으로 꺼져 있다.** 위 두 줄은 GPU · 모델 없이 그대로 돈다. 켜는 법은 [3-2](#3-2-가산-f1--llm-임무-지시) · [3-3 절](#3-3-가산-f2--vlm-표식-판정).
+가산 LLM · VLM · 음성은 **기본으로 꺼져 있다.** 위 두 줄은 API 키 · 모델 없이 그대로 돈다. 켜는 법은 [3-2](#3-2-가산-f1--llm-임무-지시) · [3-3](#3-3-가산-f2--vlm-표식-판정) · [3-4 절](#3-4-가산-f3--음성-명령).
 
 | 환경변수 | 값 | 쓰는 곳 |
 |---|---|---|
@@ -115,7 +115,7 @@ pip3 install --user -r requirements.txt                           # numpy<2 · o
 | 월드 + 배 | 강의 `TP_haeyang/run_haeyang.sh lite gui` | `haeyangnuri` + WAM-V (3 추진기 · 3D 라이다 · 카메라) |
 | 라이다 띠 스캔 | [`ros/tp_perception/cloud_band_scan.py`](ros/tp_perception/cloud_band_scan.py) | 점군 → 수면 위 높이 띠의 가상 LaserScan |
 | 도킹 표식 | [`ros/tp_perception/placard_judge.py`](ros/tp_perception/placard_judge.py) | 지정 색 + 모양 표식의 방위 |
-| 도킹 표식 (가산 F2, `AI=1` 일 때만) | [`ros/tp_perception/vlm_judge.py`](ros/tp_perception/vlm_judge.py) + Ollama | 베이를 고르는 모드 2 · 3 에서 VLM 이 표식 판정 |
+| 도킹 표식 (가산 F2, `AI=1` 일 때만) | [`ros/tp_perception/vlm_judge.py`](ros/tp_perception/vlm_judge.py) + Gemini API | 베이를 고르는 모드 2 · 3 에서 VLM 이 표식 판정 |
 | 탐색 부표 색 | [`ros/tp_perception/search_color.py`](ros/tp_perception/search_color.py) | 가장 큰 부표의 색 · 방위 |
 | 장애물 회피 | [`ros/tp_avoid/obs_avoid.py`](ros/tp_avoid/obs_avoid.py) | VFH 지령 (모드 12 에서만) |
 | RL 지령 | [`rl/rl_pilot.py`](rl/rl_pilot.py) + [`rl/models/*.onnx`](rl/models) | 게이트 · 도킹 정책 → 속도 · 선회율 지령 |
@@ -229,51 +229,78 @@ MATLAB 에서 바꾸려면 `set_param('TP_vrx/설정', 'dock_bay', '1 서쪽 —
 
 ## 3-2. 가산 F1 — LLM 임무 지시
 
-출발 전에 자연어 지시 하나를 로컬 LLM (Ollama `qwen2.5:7b`) 이 해석한다.
+출발 전에 자연어 지시 하나를 LLM (Gemini API `gemini-3.5-flash-lite`, 무료 등급 — 2026-12-15 로컬 Ollama 에서 바꿈) 이 해석한다.
 - **바꾸는 값:** 도킹 표식 (→ 목표 베이 · 정지점) · 시작 구간 (→ Stateflow 시작 상태) · 탐색 선회 방향.
 - **도킹 표식:** 색이나 모양 하나만 지시해도 (예: "도킹은 초록"), 이 월드에 그런 표식이 하나뿐이면 나머지를 채운다.
 - **탐색 방향 (프롬프트 v3):** 지시가 있으면 지시를 따른다 (예: "선회는 전부 반시계"). 규정 5.2(6) 과 다르면 경고를 낸다 — 그 색의 채점 방향 점수를 잃는다. 지시가 없으면 규정대로 (빨강 · 초록 시계, 노랑 반시계).
-- **실패하면:** 아무것도 바꾸지 않는다.
+- **실패하면:** (키 · 인터넷 없음 · 무료 한도 · 늦음 · 깨진 답) 아무것도 바꾸지 않는다 — 설정 블록 값 그대로 + 경고.
 - **자세히:** [`docs/f1/README.md`](docs/f1/README.md)
 
 ```bash
-bash tools/ai/setup_ai.sh    # 한 번 — Ollama v0.40.21 · qwen2.5:7b (ID 고정, 약 5 GB)
-AI=1 bash run_all.sh         # Ollama 서버까지. 설정 블록 'LLM 임무 지시' 켜고 지시문 → Run
+#  한 번 — https://aistudio.google.com/apikey 또는 Google Cloud 콘솔에서 Gemini API 키 (무료) →
+#  tools/ai/gemini.env 에 GEMINI_API_KEY=키 한 줄 (.gitignore — 저장소에 안 올라감)
+bash tools/ai/setup_ai.sh    # 키로 Gemini 에 닿는지 확인
+AI=1 bash run_all.sh         # 설정 블록 'LLM 임무 지시' 켜고 지시문 → Run
 ```
 
-| 지시문 해석 (LLM 3 판 평균) | 규칙 파서 (안 씀) | LLM |
+| 지시문 해석 (3 판) | 규칙 파서 (안 씀) | Gemini (씀, 프롬프트 v3) |
 |---|---|---|
-| 시험 30 문장 완전 일치 | 24 | **27** |
-| 따로 둔 10 문장 (프롬프트 고치기 전에 적음) | 8 | **10** |
-| 엉뚱한 표식을 목표로 냄 (위험) | 4 번 | **0 번** |
+| 시험 30 문장 완전 일치 (정답은 v1 기준) | 24 | **26** |
+| 따로 둔 10 문장 (프롬프트 고치기 전에 적음) | **8** | 7 |
+| 엉뚱한 표식을 목표로 냄 (위험, 정답 v1 기준) | 4 번 ("A 말고 B" → A) | 2 번 (둘 다 "도킹은 빨강" 처럼 색만 → 말한 색을 씀, v3 의도) |
+| 경고해야 할 때 경고 | 6 / 8 | **8 / 8** |
+| API 실패 | — | 0 / 120 |
 
-위 표는 프롬프트 v1 (탐색 방향은 규정 고정) 의 비교다. v3 는 탐색 방향만 지시를 따르게 바꾼 것으로, 비교표는 아직 없다 ([`docs/f1`](docs/f1/README.md) 5 절).
+정답 표는 v1 (규정과 다른 탐색 지시는 규정으로 덮음) 기준이다. Gemini 가 "틀린" 7 개 중 6 개는 v3 가 일부러 다르게 하는 것 (지시대로 돎 + 경고 · 색만 말하면 채움) 이고, 진짜 틀림 1 개 (35 번 고쳐 말하기) 는 null — 안전한 쪽이다 ([`docs/f1`](docs/f1/README.md) 0 절). 로컬 Ollama 7b (v1) 때는 27 · 10 · 0 번이었다.
 프롬프트–출력 로그는 [`docs/f1/eval/`](docs/f1/eval) (시험) 와 [`docs/f1/llm_mission_runs.jsonl`](docs/f1/llm_mission_runs.jsonl) (가제보 실행) 에 있다.
 
 ---
 
 ## 3-3. 가산 F2 — VLM 표식 판정
 
-도킹 베이를 고르는 순간 (모드 2 · 3) 에 도크 표식의 색 · 모양을 VLM (Ollama `qwen2.5vl:7b`) 이 판정한다.
+도킹 베이를 고르는 순간 (모드 2 · 3) 에 도크 표식의 색 · 모양을 VLM (Gemini API `gemini-3.5-flash-lite` — 2026-12-15 로컬 Ollama 에서 바꿈) 이 판정한다.
 - **노드:** [`ros/tp_perception/vlm_judge.py`](ros/tp_perception/vlm_judge.py)
 - **토픽:** OpenCV 노드와 같은 토픽 · 같은 꼴로 내므로 Simulink 는 그대로다.
-- **확정하면:** VLM 이 같은 표식을 2 번 이어 보면 확정하고 모델을 내린다.
-- **실패하면:** 같은 화면을 OpenCV 로 판정한다.
+- **확정하면:** VLM 이 같은 표식을 2 번 이어 보면 확정하고 더 부르지 않는다 (한 판 많아야 12 번).
+- **실패하면:** (키 · 인터넷 없음 · 무료 한도 · 10 s 초과) 같은 화면을 OpenCV 로 판정한다.
+- **선수 돌림 보정 (2026-12-15):** 답은 2 ~ 8 s 전 화면의 방위인데 그동안 배는 WP1 에서 선수를 돌린다. 찍을 때 IMU 선수각을 들고 있다가 **방위 = 사진 방위 + (지금 선수각 − 찍을 때 선수각)** 으로 고쳐 낸다 (이어 보기 비교도 같은 식). 카메라 창의 VLM 상자도 같은 각만큼 옮기고, 지금 화면의 같은 색 OpenCV 표식에 붙여 그린다 — 전에는 상자가 옛 자리에 남아 버벅여 보였다.
 - **보기:** 카메라 창 (`cam_view`) 에 VLM 이 본 표식 (자홍 꺾쇠 상자) · 묻는 중 (훑는 줄 · 깜빡 테두리) · 확정 (초록 테두리) 이 그려진다 ([`docs/f2`](docs/f2/README.md) 5 절). 로그는 실행 폴더의 `vlm.log` · `vlm.csv` (`src` 칸 vlm / opencv).
 - **자세히:** [`docs/f2/README.md`](docs/f2/README.md)
 
 ```bash
-bash tools/ai/setup_ai.sh    # 한 번 — qwen2.5vl:7b (ID 고정, 약 6 GB)
+bash tools/ai/setup_ai.sh    # 한 번 — 키 확인 (위 F1 과 같은 키)
 AI=1 bash run_all.sh         # vlm_judge 가 뜸 → MATLAB 에서 Run
 ```
 
-| 가제보 화면 80 장 (정답 = 월드 좌표) | OpenCV (기존 노드) | VLM 7b |
+| 가제보 화면 80 장 (정답 = 월드 좌표) | OpenCV (기존 노드) | Gemini (씀) |
 |---|---|---|
-| 도크 표식 찾음 (색 + 모양 + 방위 ±4°) | 69 % | **91 %** |
+| 도크 표식 찾음 (색 + 모양 + 방위 ±4°) | 69 % | **94 %** |
 | 거짓 양성 | 50 | **7** |
-| 탐색 부표 색 | **91 %** | 78 % (그래서 부표는 OpenCV 그대로) |
+| 탐색 부표 색 | **91 %** | 84 % (그래서 부표는 OpenCV 그대로) |
+| 한 장 시간 | 0.00 s | 2.7 s (주행 제한 10 s) |
 
-가제보 전 구간 (VLM 이 베이를 고름) 3 판은 모두 지정 베이를 골랐다. 베이 3 · 2 · 1 각 한 판이고, 모두 유효 완주 · 접촉 0 · B3 6/6 이었다.
+로컬 Ollama 7b 때는 91 % · 7 · 78 % 였고, 가제보 전 구간 (VLM 이 베이를 고름) 3 판이 모두 지정 베이를 골라 유효 완주했다 ([`docs/f2`](docs/f2/README.md) 3 절). Gemini 로는 가제보 한 판 (F3 음성 판, 2026-12-15): 3 번 물어 3 번 모두 VLM 이 답해 지정 베이 2 를 확정 · 유효 완주 · 접촉 0 ([`docs/f3`](docs/f3/README.md) 4 절). 선수 돌림 보정 뒤 한 판 (도킹까지): 2.4 · 2.7 s 두 번에 베이 3 확정 · 도킹 성공 (여유 1.55 m) · k 1.024 ([`docs/f2`](docs/f2/README.md) 0 절).
+
+---
+
+## 3-4. 가산 F3 — 음성 명령
+
+MATLAB 창 「TP 음성」 의 버튼을 누르고 말한다. 시작 · 중단 · 비상정지는 Simulink 의 **실행 · 정지 · 일시정지 버튼**과 같고, 임무 지시 ("도킹은 초록 원") 는 설정 블록 'LLM 임무 지시' 칸에 들어가 F1 이 해석한다 (출발 전만).
+- **인식:** 로컬 faster-whisper `small` (WSL CPU, 인터넷 필요 없음) → 낱말 규칙 (LLM 안 씀 — 멈춤은 빨라야 함). 버튼을 뗀 뒤 약 2 s.
+- **안전 동작:** 서버가 없거나 확신이 낮거나 명령 낱말이 없으면 **아무것도 안 함**. 단 멈춤 낱말은 확신이 낮아도 멈춤. 비상정지 = 그 판 끝 (말로 이어가지 않음). 정지 · 일시정지 때 추력 0.
+- **가제보 (TTS 목소리로만 몬 판, LLM · VLM 켬):** 임무 지시 → 시작 → 유효 완주 · 접촉 0 · k 1.023. 비상정지 → 일시정지 · 속력 0 · "시작 · 계속" 거절 · 중단 ([`docs/f3`](docs/f3/README.md) 4 절).
+- **자세히:** [`docs/f3/README.md`](docs/f3/README.md)
+
+```bash
+bash tools/ai/setup_stt.sh   # 한 번 — WSL ~/tp_venv_stt 에 faster-whisper 1.2.1 + 모델 small
+VOICE=1 bash run_all.sh      # 음성 인식 서버까지 → MATLAB >> tp_voice
+```
+
+| 시험 30 문장 (TTS 보통 · 빠르게) | 타자 (안 씀) | 음성 (씀) |
+|---|---|---|
+| 판정 맞음 | 30 / 30 | **29 / 30 · 29 / 30** |
+| 틀림 | — | "스톱" → "시작" (비상정지 중에는 말로 이어가지 않음) |
+| 명령까지 시간 | 치는 시간 | 약 2.1 s |
 
 ---
 
@@ -290,6 +317,8 @@ simulink/            TP_vrx.slx · TP_offline.slx + 생성 · 설정 스크립�
   tp_init.m · tp_stop.m · tp_eval.m · tp_run.m · tp_settings.m
   tp_gcs.m · tp_rms.m     GCS 창 (위성지도 · 모드 · 실시간 플롯) · RMS 정의
   tp_llm.m                가산 F1 — 출발 전 LLM 임무 지시 (llm_on 일 때만)
+  tp_voice.m · tp_voice_intent.m   가산 F3 — 「TP 음성」 창 · 들은 글 → 명령 규칙
+  tp_zero_thrust.m        정지 · 일시정지 때 추력 0 (Gazebo 추진기는 마지막 값을 들고 있음)
   tp_wsl.m · tp_course.m   WSL 호출 · 강의 저장소 찾기 (경로를 박지 않음)
 ros/                 ROS 2 인지 · 회피 노드 (제출물 3) — ros/README.md
 rl/                  RL 지령 노드 + 정책 ONNX (Unity ML-Agents 로 학습)
@@ -298,7 +327,9 @@ docs/simulink/       Simulink 화면 캡처 (제출물 7) — tools/snap_simulin
 docs/f4/             가산 F4 — 학습 곡선 · RL 대 고전 제어 비교 (tools/f4_curves.py · f4_compare.sh · f4_table.py)
 docs/f1/             가산 F1 — LLM 대 규칙 파서 비교 · 프롬프트–출력 로그
 docs/f2/             가산 F2 — VLM 대 OpenCV 비교 (데이터셋 80 장 · 정답 · 원출력) · 가제보 판 로그 · 부하 측정
-tools/ai/            가산 F1 · F2 — llm_mission.py · llm_eval.py · vlm_capture.py · vlm_eval.py · vlm_load_test.py · setup_ai.sh · ai_up.sh (AI=1)
+tools/ai/            가산 F1 · F2 — gemini.py (API) · llm_mission.py · llm_eval.py · vlm_capture.py · vlm_eval.py · setup_ai.sh · ai_up.sh (AI=1)
+                     가산 F3 — stt_server.py · stt_up.sh (VOICE=1) · setup_stt.sh · voice_testset.tsv · voice_tts.ps1
+docs/f3/             가산 F3 — 음성 대 타자 비교 (TTS 30 문장 × 2 벌)
 docs/runs/           반복 시행 집계표 (제출물 11) — 판별 판정 원문 · 항적 · 접촉 기록
 docs/evidence/       구간별 실험 기록 (판정 로그 · 그림)
 ```

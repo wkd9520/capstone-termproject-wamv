@@ -48,9 +48,9 @@ gcs_on        = 1;        % GCS 창 (위성지도 · 모드 · 실시간 플롯 
 gcs_every     = 0.5;      % GCS 다시 그리는 간격 [s] (기록은 매 스텝) — 줄이면 부드럽지만 그리기 부하가 늘어 동기 k 가 틀어질 수 있음
 gcs_window    = 60;       % GCS 실시간 플롯이 보여 주는 최근 시간 [s]
 vrx_teleport  = 1;        % VRX: 시작 전 배를 출발선 (북 −32, 동 0, 북향) 으로 순간이동 (1 켬 · 0 끔)
-llm_on        = 0;        % 가산 F1 — 출발 전 자연어 임무 지시를 로컬 LLM 으로 해석 (1 켬 · 0 끔). AI=1 bash run_all.sh 로 띄웠을 때만 됨, 아니면 경고 후 설정값 그대로
+llm_on        = 0;        % 가산 F1 — 출발 전 자연어 임무 지시를 LLM (Gemini API) 으로 해석 (1 켬 · 0 끔). AI=1 bash run_all.sh + 키 (tools/ai/gemini.env) 일 때만 됨, 아니면 경고 후 설정값 그대로
 llm_text      = '';       % LLM 임무 지시문 (설정 블록 글 칸) — 예: '도킹은 빨간 세모 베이에 하고 탐색은 규정대로'
-llm_model     = 'qwen2.5:7b';   % Ollama 모델 (tools/ai/ai_models.sh 와 같음)
+llm_model     = '';       % Gemini 모델 — '' 이면 tools/ai/gemini.py 기본 (GEMINI_MODEL, 2026-12-15 Ollama 에서 바꿈)
 tpu_ = struct();
 if exist('tp_user', 'var') && isstruct(tp_user), tpu_ = tp_user; end
 for f_ = fieldnames(tpu_).', eval([f_{1} ' = tpu_.(f_{1});']); end

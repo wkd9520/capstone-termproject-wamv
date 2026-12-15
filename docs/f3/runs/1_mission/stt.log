@@ -1,0 +1,5 @@
+[stt] 모델 small (cpu) 올림 1.2 s — 포트 8765
+[stt] 1.74 s  logp -0.222  nospeech 0.002  | 도킹은 초록 원. 선회는 규정대로.
+[stt] 1.19 s  logp -0.666  nospeech 0.03  | 시작.
+[stt] 1.31 s  logp -0.293  nospeech 0.005  | 오늘 날씨 좋네.
+[stt] 1.46 s  logp -0.266  nospeech 0.004  | 파란 네모의 도킹에.

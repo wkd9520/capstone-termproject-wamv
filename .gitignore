@@ -7,3 +7,7 @@ __pycache__/
 +bus_conv_fcns/
 results/
 *.pyc
+
+# Gemini API 키 (가산 F1 · F2) — 저장소 · 채팅에 넣지 않음
+tools/ai/gemini.env
+*.env

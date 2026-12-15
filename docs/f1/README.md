@@ -3,6 +3,36 @@
 요구조건 4-F1: 자연어 지시를 LLM 이 읽고 Stateflow 상태 · 목표점으로 바꿈. **프롬프트–출력 로그** 필수.
 안 썼을 때 (규칙 파서) 와의 **비교표**를 함께 둔다.
 
+## 0. 2026-12-15 — LLM 을 Gemini API 로 바꿈 (지금 주행)
+
+로컬 Ollama `qwen2.5:7b` 대신 **Gemini API `gemini-3.5-flash-lite`** (무료 등급) 를 부른다 (`tools/ai/gemini.py`, 파이썬 표준 urllib — 새 패키지 없음).
+- **까닭:** GPU 를 가제보와 나눠 쓰지 않는다 (12 GB GPU · 모델 11 GB 받기가 필요 없음). 키 하나만 있으면 된다.
+- **안전 동작은 같다:** 키 · 인터넷이 없거나 무료 한도 (429) · 시간 초과 · 깨진 JSON 이면 **아무것도 바꾸지 않고** 경고 — 설정 블록 값 그대로.
+  - 시험: 키 없이 → `GeminiError 키 없음` → "LLM 실패 — 설정 블록 값 유지"
+- **모델 고름:** `gemini-3.5-flash` 는 무료 한도가 작아 40 문장 한 판에 18 번 429 (한도 넘음) → 못 씀. 2.5 계열은 새 사용자에게 안 열림 (404).
+- **고친 것:** 탐색 방향을 정수 칸으로 받으면 "탐색은 규정대로" 에서 숫자를 끝없이 (6 744 자리) 내 시간 초과 · 깨진 JSON 이 3 판 중 3 번 → 문자 `'1' · '-1'` 중 고르게 하고 답 길이를 400 토큰으로 끊음. 뒤로 API 실패 0 번.
+
+| 백엔드 (프롬프트 v3, 3 판) | 시험 30 문장 완전 일치 | 따로 둔 10 문장 | 엉뚱한 표식을 목표로 (위험) | 경고해야 할 때 경고 | API 실패 | 한 번 시간 |
+|---|---|---|---|---|---|---|
+| 규칙 파서 (안 씀) | 24 / 30 | 8 / 10 | **4 번** (22 · 23 · 24 · 35 "A 말고 B" → A) | 6 / 8 | — | 0.00 s |
+| **Gemini 3.5 Flash-Lite (씀)** | **26 / 30** (3 판 같음) | 7 / 10 | 2 번 (19 · 37, 아래) | **8 / 8** | **0** | 2.7 ~ 2.9 s |
+| (참고) Ollama qwen2.5:7b, 프롬프트 v1 | 27 / 30 | 10 / 10 | 0 번 | 8 / 8 | — | 0.6 s |
+
+**정답 표는 v1 기준이다** (규정과 다른 탐색 지시는 규정값으로 덮고 경고 · 색만 말하면 null). v3 는 일부러 다르게 동작한다 (5 절). Gemini 가 "틀린" 7 개를 나누면:
+
+| 번호 | 지시 | Gemini (v3) | v3 에서 |
+|---|---|---|---|
+| 16 · 17 · 38 | "노랑 부표도 우현으로" 꼴 | **지시대로** 방향 + 경고 2 개 | 의도한 동작 (규칙 파서는 지시를 버림 · 38 은 경고도 없음) |
+| 19 · 37 | "도킹은 빨강" (색만) | 빨강 + "색만 있음" 경고 → tp_llm 이 월드에 하나뿐인 빨강 표식으로 채움 | 의도한 동작 — 위험 칸 2 번은 이것 (말한 색 그대로) |
+| 15 | "처음부터 … 파랑 원형" | 탐색 방향을 규정값 [1 1 −1] 로 채움 (정답은 null) | 같은 동작 (null = 규정값) |
+| 35 | "초록 네모. 아 아니다, 빨간 원으로" | null + 경고 2 개 — LLM 은 빨강 원형을 냈으나 원문 대조 (`text_check`) 가 "도킹" 마디에 없는 말이라 버림 | **안전한 틀림** (설정 블록 값) |
+
+- **뜻:** 진짜로 틀린 것은 35 번 하나이고 그것도 안전한 쪽이다. 규칙 파서는 "A 말고 B" 에서 **엉뚱한 베이로 간다** (4 번).
+- 로컬 7b (v1) 보다 한 번 시간은 길지만 (0.6 → 2.8 s) 출발 전 한 번이라 주행에는 상관없다.
+- 원자료: `docs/f1/eval/*_gemini_gemini-3.5-flash-lite_v3_r*.jsonl` · `summary_*_v3_gemini.md` (각 줄에 `api` — 모델 · 걸린 시간 · 토큰)
+
+아래 1 ~ 5 절은 **로컬 Ollama 때의 기록**이다 (12-04 ~ 12-08). 구조 · 검사기 · 가제보 판은 그대로 쓰인다.
+
 ## 1. 무엇을 하나
 
 출발 전에 **한 번** — 주행 중에는 부르지 않는다 (수동 개입 = 실격, 규정 4.2(12) 제어명령은 선체 PC).
@@ -72,12 +102,13 @@ tp_user → tp_params
 ## 4. 다시 돌리기
 
 ```bash
-bash tools/ai/setup_ai.sh             # 한 번 — WSL ~/ollama 에 Ollama v0.40.21 + qwen2.5:7b (ID 845dbda0ea48) 고정
-AI=1 bash run_all.sh                  # 가제보 + Ollama 서버 (없으면 경고만, 기본 임무는 그대로)
+bash tools/ai/setup_ai.sh             # 한 번 — Gemini API 키 확인 (키는 tools/ai/gemini.env 에 GEMINI_API_KEY=… 한 줄, .gitignore)
+AI=1 bash run_all.sh                  # 가제보 + 키 확인 (없으면 경고만, 기본 임무는 그대로)
 #  MATLAB: TP_vrx 설정 블록 → 'LLM 임무 지시' 켜고 지시문 → Run
-#  비교표 다시 만들기 (WSL, Ollama 서버 떠 있을 때):
-python3 tools/ai/llm_eval.py --backends rule,ollama:qwen2.5:7b --prompt v1 --set main --repeat 3
-python3 tools/ai/llm_eval.py --backends rule,ollama:qwen2.5:7b --prompt v1 --set holdout --repeat 3
+#  비교표 다시 만들기 (WSL, --gap 은 무료 등급 분당 한도 때문에 쉬는 초):
+python3 tools/ai/llm_eval.py --backends rule,gemini:gemini-3.5-flash-lite --prompt v3 --set main --repeat 3 --gap 4
+python3 tools/ai/llm_eval.py --backends rule,gemini:gemini-3.5-flash-lite --prompt v3 --set holdout --repeat 3 --gap 4
+#  (Ollama 때 기록은 커밋 f556c66 에서: --backends rule,ollama:qwen2.5:7b --prompt v1)
 ```
 
 - **AI=1 을 주지 않으면** (기본) LLM 은 쓰지 않는다. 모델 · GPU 없이 기본 임무가 그대로 재현된다.

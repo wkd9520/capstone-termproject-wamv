@@ -1,0 +1,33 @@
+# voice_testset.tsv — 가산 F3 비교표 시험 문장 (id · 기대 판정 · 문장). tools/ai/voice_tts.ps1 가 Windows 한국어 TTS 로 wav 를 만들고
+# tools/voice_eval.m 이 음성 경로 (stt_server → tp_voice_intent) 와 타자 경로 (같은 글을 그대로 tp_voice_intent) 를 비교한다.
+# 임무 문장은 F1 LLM 해석까지 비교 (음성으로 들은 글 vs 타자 원문 → 같은 설정값이 나오는가)
+v01	start	시작
+v02	start	출발해
+v03	start	계속
+v04	start	다시 시작해
+v05	start	재개
+v06	stop	중단
+v07	stop	그만
+v08	stop	종료해
+v09	stop	임무 중단
+v10	stop	이제 끝내자
+v11	estop	비상정지
+v12	estop	정지
+v13	estop	멈춰
+v14	estop	비상 비상 멈춰
+v15	estop	스톱
+v16	mission	도킹은 초록 원, 선회는 규정대로
+v17	mission	도킹은 빨간 세모 베이에 하고 탐색은 규정대로
+v18	mission	파란 네모에 도킹해
+v19	mission	장애물부터 시작하고 도킹은 초록 동그라미
+v20	mission	도킹은 빨간 삼각형, 선회는 전부 반시계
+v21	mission	노란 원에 도킹하고 탐색은 규정대로
+v22	mission	초록색 원형 베이로 들어가
+v23	mission	도킹은 파랑 사각형으로
+v24	mission	처음부터 출발하고 도킹은 빨간 세모
+v25	mission	도킹은 초록원
+v26	reject	오늘 날씨 좋네
+v27	reject	음 그러니까
+v28	reject	배고프다
+v29	reject	안녕하세요
+v30	reject	음악 틀어 줘

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """llm_mission.py — 가산 F1: 자연어 임무 지시 → 설정값 (도킹 표식 · 탐색 방향 · 시작 구간).
 
-  python3 llm_mission.py "도킹은 빨간 삼각형 베이에 해" [--backend ollama:qwen2.5:7b | rule] [--prompt v2] [--log results/llm_mission.jsonl]
+  python3 llm_mission.py "도킹은 빨간 삼각형 베이에 해" [--backend gemini | gemini:<모델> | rule] [--prompt v3] [--log results/llm_mission.jsonl]
   python3 llm_mission.py --file in.txt --out out.json ...   (MATLAB tp_llm.m 이 부름 — system() 이 한글 인자를 못 넘겨 파일로 주고받음)
   → JSON: {"dock_color","dock_shape","search_dir","start_seg","warnings","source","sec"} (--out 이면 + "record" = 로그 한 줄)
      null 인 칸은 "지시에 없음" — 받는 쪽 (tp_params) 이 설정 블록 값을 그대로 둔다.
@@ -11,19 +11,23 @@
 
 두 백엔드
   rule    — 키워드 · 정규식 규칙 파서 (비교 기준선, LLM 없이)
-  ollama  — 로컬 Ollama (http://127.0.0.1:11434) 에 JSON 스키마로 강제한 출력
+  gemini  — Gemini API (tools/ai/gemini.py, 2026-12-15 사용자 — 로컬 Ollama qwen2.5:7b 에서 바꿈) 에 JSON 스키마로 강제한 출력
+            모델은 gemini:<모델> 또는 GEMINI_MODEL. 키가 없거나 · 인터넷 · 무료 한도 · 늦음 → 아무것도 안 바꿈 (설정 블록 값)
 어느 쪽이든 마지막에 같은 검사기 (validate) 를 지난다 — 값 범위 · 규정 (탐색 방향) 대조.
 """
 import argparse
 import json
+import os
 import re
 import sys
 import time
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gemini  # noqa: E402
+
 COLORS = ['빨강', '초록', '파랑', '노랑', '주황']           # placard_judge.py · tp_params dock_colors 순서
 SHAPES = ['삼각형', '원형', '네모']
 RULE_DIR = {'빨강': 1, '초록': 1, '노랑': -1}               # 규정 5.2(6) 빨강 · 초록 우현, 노랑 좌현
-OLLAMA = 'http://127.0.0.1:11434'
 
 SYSTEM_V1 = """너는 무인수상정 KABOAT 종합임무의 임무 지시 해석기다. 사람이 쓴 지시문에서 아래 값만 뽑아 JSON 으로 낸다.
 - dock_color: 도킹할 베이 표식의 색. 빨강 · 초록 · 파랑 · 노랑 · 주황 중 하나. 지시에 없거나 이 다섯이 아니면 null
@@ -68,7 +72,8 @@ SCHEMA = {"type": "object",
 #  ── 규칙 파서 (기준선)
 C_WORDS = {'빨강': r'빨강|빨간|붉은|\bred\b', '초록': r'초록|녹색|\bgreen\b', '파랑': r'파랑|파란|\bblue\b',
            '노랑': r'노랑|노란|\byellow\b', '주황': r'주황|\borange\b'}
-S_WORDS = {'삼각형': r'삼각|세모|triangle', '원형': r'원형|동그라미|\b원\b|원 모양|circle', '네모': r'네모|사각|square'}
+#  원형: '원' 이 색에 붙어도 ("초록원") 잡음 — \b원\b 은 한글 사이에서 안 맞아 "도킹은 초록원" 의 원형을 버렸음 (2026-12-10 ai6 녹화)
+S_WORDS = {'삼각형': r'삼각|세모|triangle', '원형': r'원형|동그라미|원(?![래하인])|circle', '네모': r'네모|사각|square'}
 
 
 def rule_parse(text):
@@ -85,16 +90,26 @@ def rule_parse(text):
     return out
 
 
-#  ── LLM (Ollama)
-def ollama_parse(text, model, system, timeout=90, keep='5m'):
-    import urllib.request
-    body = json.dumps({'model': model, 'stream': False, 'format': SCHEMA, 'keep_alive': keep,
-                       'options': {'temperature': 0, 'seed': 0},
-                       'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': text}]}).encode()
-    req = urllib.request.Request(OLLAMA + '/api/chat', data=body, headers={'Content-Type': 'application/json'})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        raw = json.loads(r.read().decode('utf-8'))['message']['content']
-    return json.loads(raw), raw
+#  ── LLM (Gemini API) — 같은 SCHEMA 를 Gemini responseSchema 꼴 (OpenAPI: nullable) 로
+G_SCHEMA = {'type': 'OBJECT',
+            'properties': {'dock_color': {'type': 'STRING', 'nullable': True, 'enum': COLORS},
+                           'dock_shape': {'type': 'STRING', 'nullable': True, 'enum': SHAPES},
+                           #  2026-12-15: 정수 칸이면 "탐색은 규정대로" 에서 숫자를 끝없이 (6744 자리) 내는 일이 3 판 중 3 번
+                           #  (시간 초과 · 깨진 JSON) → 문자 '1' · '-1' 중 고르게 하고 gemini_parse 에서 정수로
+                           'search_dir': {'type': 'OBJECT', 'nullable': True,
+                                          'properties': {k: {'type': 'STRING', 'enum': ['1', '-1']} for k in RULE_DIR},
+                                          'required': list(RULE_DIR)},
+                           'start_seg': {'type': 'INTEGER', 'nullable': True},
+                           'warnings': {'type': 'ARRAY', 'items': {'type': 'STRING'}}},
+            'required': ['dock_color', 'dock_shape', 'search_dir', 'start_seg', 'warnings']}
+
+
+def gemini_parse(text, model, system, timeout=30):
+    o, raw, meta = gemini.generate_json(model, [gemini.text_part(text)], system=system, schema=G_SCHEMA, timeout=timeout,
+                                        max_tokens=400)          # 답은 100 토큰 안팎 — 끝없이 내는 일을 끊음
+    if isinstance(o.get('search_dir'), dict):
+        o['search_dir'] = {k: int(v) for k, v in o['search_dir'].items() if str(v) in ('1', '-1')}
+    return o, raw, meta
 
 
 #  ── 검사 (두 백엔드 공통)
@@ -158,14 +173,18 @@ def validate(o, obey=False):
     return {'dock_color': c, 'dock_shape': s, 'search_dir': sd, 'start_seg': st, 'warnings': w}
 
 
-def interpret(text, backend='rule', log=None, prompt='v1', keep='5m'):
+def interpret(text, backend='rule', log=None, prompt='v1'):
     t0 = time.time()
-    raw, err = None, None
+    raw, err, meta = None, None, None
+    if backend.startswith('gemini'):                # gemini 또는 gemini:<모델> — 기록에는 실제 모델 이름을 남김
+        backend = 'gemini:' + (backend.split(':', 1)[1] if ':' in backend else gemini.llm_model())
     try:
         if backend == 'rule':
             o = rule_parse(text)
+        elif backend.startswith('gemini:'):
+            o, raw, meta = gemini_parse(text, backend.split(':', 1)[1], SYSTEMS[prompt])
         else:
-            o, raw = ollama_parse(text, backend.split(':', 1)[1], SYSTEMS[prompt], keep=keep)
+            raise ValueError(f'모르는 백엔드 {backend}')
     except Exception as e:                     # LLM 이 안 되면 아무것도 바꾸지 않는다 (안전)
         o, err = {'dock_color': None, 'dock_shape': None, 'search_dir': None, 'start_seg': None,
                   'warnings': [f'LLM 실패 — 설정 블록 값 유지 ({e.__class__.__name__})']}, str(e)
@@ -177,7 +196,7 @@ def interpret(text, backend='rule', log=None, prompt='v1', keep='5m'):
     v['sec'] = round(time.time() - t0, 3)
     rec = {'time': time.strftime('%Y-%m-%d %H:%M:%S'), 'backend': backend, 'prompt_ver': prompt if backend != 'rule' else None,
            'prompt': text, 'system': SYSTEMS[prompt] if backend != 'rule' else None, 'raw': raw, 'error': err,
-           'parsed': o, 'final': dict(v)}
+           'parsed': o, 'final': dict(v), 'api': meta}
     if log:
         with open(log, 'a', encoding='utf-8') as f:
             f.write(json.dumps(rec, ensure_ascii=False) + '\n')
@@ -193,10 +212,9 @@ def main():
     ap.add_argument('--backend', default='rule')
     ap.add_argument('--prompt', default='v1', choices=sorted(SYSTEMS))
     ap.add_argument('--log', default=None)
-    ap.add_argument('--keep', default='5m', help="모델을 GPU 에 남겨 둘 시간. 주행 전 한 번 부를 땐 0 (tp_llm.m) — 주행 중 GPU 를 가제보만 쓰게")
     a = ap.parse_args()
     text = open(a.file, encoding='utf-8').read().strip() if a.file else (a.text or '')
-    v = interpret(text, a.backend, a.log, a.prompt, a.keep)
+    v = interpret(text, a.backend, a.log, a.prompt)
     if a.out:
         with open(a.out, 'w', encoding='utf-8') as f:
             json.dump(v, f, ensure_ascii=False)

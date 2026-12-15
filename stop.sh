@@ -18,8 +18,8 @@ bash \"$VRX/TP_vrx_lite/stop_vrx.sh\" >/dev/null 2>&1
 for i in 1 2 3 4 5; do pgrep -f '[g]z sim' >/dev/null || break; sleep 1; done
 if pgrep -f '[g]z sim' >/dev/null; then echo '  가제보 서버가 남아 강제로 끔'; pkill -9 -f '[g]z sim'; pkill -9 -f '[r]uby.*gz'; sleep 1; fi
 pkill -f '[p]arameter_bridge' 2>/dev/null
-#  가산 AI — run_all.sh (AI=1) 가 띄운 Ollama 서버만 끈다 (따로 띄워 둔 서버는 그대로)
-if [ -s /tmp/tp_ollama.pid ]; then kill \$(cat /tmp/tp_ollama.pid) 2>/dev/null; : > /tmp/tp_ollama.pid; echo '  Ollama 서버 끔'; fi
+#  가산 음성 (F3) — run_all.sh (VOICE=1) 가 띄운 음성 인식 서버
+if [ -s /tmp/tp_stt.pid ]; then kill \$(cat /tmp/tp_stt.pid) 2>/dev/null; : > /tmp/tp_stt.pid; echo '  음성 인식 서버 끔'; fi
 #  남은 것 — 이 셸 (bash -lc …, 노드 이름이 글로 들어 있음) 은 빼고 센다
 rest() { pgrep -af '[g]z sim|[p]arameter_bridge|[r]l_pilot|[p]lacard_judge|[s]earch_color|[c]loud_band_scan|[o]bs_avoid|[v]lm_judge|[r]ec_contacts' | grep -v '^[0-9]* bash -lc '; }
 left=\$(rest | wc -l)

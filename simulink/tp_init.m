@@ -28,6 +28,11 @@ if ~isempty(dom_prof) && dom_prof ~= str2double(dom)
     error('tp:domain', 'Simulink ROS 프로필 Domain ID %d ≠ ros_domain_id %s', dom_prof, dom);
 end
 setenv('ROS_DOMAIN_ID', dom);
+%  일시정지 (음성 '비상정지' 포함) 때도 추력 0 — 예전에 저장한 모델에도 붙게 여기서 건다 (2026-12-15)
+pf = sprintf('tp_zero_thrust(''%s'', ''일시정지'');', mdl);
+if ~strcmp(get_param(mdl, 'PauseFcn'), pf)
+    set_param(mdl, 'PauseFcn', pf);
+end
 
 fprintf('\n[%s] VRX 준비 1/2 — ROS_DOMAIN_ID = %s, 토픽 확인\n', mdl, dom);
 need = {'/wamv/thrusters/bow/thrust', '/wamv/sensors/gps/gps/fix', ...
@@ -41,6 +46,11 @@ end
 if ~isempty(miss)
     error('tp:notopic', '토픽이 없다: %s  (가제보를 띄웠는가 · ROS_DOMAIN_ID = %s 인가)', ...
           strjoin(miss, ', '), dom);
+end
+try
+    tp_zero_thrust(mdl, 'arm');     % 정지 · 일시정지 때 바로 0 을 보내게 추력 퍼블리셔를 미리 (연결에 ~1 s)
+catch e
+    warning('tp:zero', '추력 0 퍼블리셔를 미리 못 만듦 — 멈출 때 만든다: %s', e.message);
 end
 
 if B('vrx_teleport') > 0.5

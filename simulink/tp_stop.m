@@ -4,24 +4,15 @@ function tp_stop(mdl)
 %   (StopFcn 때는 아직 out 이 base 에 없다 — 시뮬이 끝나 out 이 생기면 타이머가 평가한다.
 %    tp_run 으로 돌렸으면 tp_run 이 평가하므로 건너뛴다)
 mdl = char(mdl);
+%  정지 버튼 → 배를 먼저 세운다 (GCS 마무리보다 앞). 가제보 추진기는 마지막 추력을 붙잡아
+%  배가 계속 갔다 (2026-12-09 고침) — tp_init 이 미리 만든 퍼블리셔로 0 을 1.5 s 보낸다
+%  (일시정지도 같은 함수 — PauseFcn, 2026-12-15)
+tp_zero_thrust(mdl, '정지');
+tp_zero_thrust(mdl, 'disarm');
 try
     tp_gcs('final');           % GCS 마지막 화면 + 주행 중 센 RMS
 catch e
     warning('tp:gcs', 'GCS 마무리 실패: %s', e.message);
-end
-if endsWith(mdl, '_vrx')
-    try
-        nd = ros2node(sprintf('/tp_stop_%d', randi(9999)));
-        for side = {'left', 'right', 'bow'}
-            pb  = ros2publisher(nd, ['/wamv/thrusters/' side{1} '/thrust'], 'std_msgs/Float64');
-            msg = ros2message(pb);   msg.data = 0;
-            for k = 1:5, send(pb, msg); pause(0.05); end
-        end
-        clear pb nd
-        fprintf('[%s] 추력 셋을 0 으로 돌려놓았다\n', mdl);
-    catch e
-        warning('tp:stop', '추력 0 송신 실패: %s', e.message);
-    end
 end
 if isequal(getappdata(0, 'TP_skip_setup'), true)
     return

@@ -1,0 +1,6 @@
+[stt] 모델 small (cpu) 올림 1.3 s — 포트 8765
+[stt] 1.42 s  logp -0.666  nospeech 0.03  | 시작.
+[stt] 1.24 s  logp -0.356  nospeech 0.035  | 비상정지
+[stt] 1.23 s  logp -0.666  nospeech 0.03  | 시작.
+[stt] 1.29 s  logp -0.344  nospeech 0.032  | 계속.
+[stt] 1.19 s  logp -0.509  nospeech 0.027  | 중단.

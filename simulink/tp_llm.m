@@ -1,11 +1,11 @@
 function [u, R] = tp_llm(u, text, bay_mark, model)
-% TP_LLM  가산 F1 — 출발 전 자연어 임무 지시를 로컬 LLM 으로 해석해 설정값에 얹는다.
+% TP_LLM  가산 F1 — 출발 전 자연어 임무 지시를 LLM (Gemini API) 으로 해석해 설정값에 얹는다.
 %
 %   [u, R] = tp_llm(u, text, bay_mark, model)      tp_params 가 llm_on 일 때 부른다 (주행 중에는 안 부름)
 %     u        설정 구조체 (tp_user) — 지시에 있는 칸만 바뀐다
 %     text     지시문 (설정 블록 'LLM 임무 지시문'), 예: '도킹은 빨간 세모 베이에. 탐색은 규정대로'
 %     bay_mark 해양누리 도크의 베이별 표식 {색, 모양} (서 → 동)
-%     model    Ollama 모델 이름 (tp_params llm_model)
+%     model    Gemini 모델 이름 (tp_params llm_model) — '' 이면 tools/ai/gemini.py 기본 (GEMINI_MODEL)
 %
 %   바뀌는 것 (→ 어디로)
 %     dock_color · dock_shape  → /tp/dock/target (표식 판정 노드가 찾을 표식) · DockSel 의 목표 베이
@@ -16,7 +16,7 @@ function [u, R] = tp_llm(u, text, bay_mark, model)
 %     색이나 모양 하나만 지시하면, 이 월드에 그런 표식이 하나뿐일 때 나머지를 채움 ("도킹은 초록" → 초록 원형)
 %   안전: LLM 이 없거나 · 늦거나 · 깨진 답이면 아무것도 안 바꾼다 (설정 블록 값 그대로) + 경고
 %   로그: results/f1_runs/llm_mission.jsonl — 시각 · 지시문 · 시스템 프롬프트 · LLM 원출력 · 검사 뒤 값 · 실제로 쓴 값
-%   --keep 0: 답한 뒤 곧바로 모델을 GPU 에서 내린다 — 주행 중 GPU 는 가제보만 (AI 1 판째 GPS 손실 · k 1.087 을 본 뒤, 2026-12-07)
+%   2026-12-15 사용자: 로컬 Ollama (qwen2.5:7b) → Gemini API. 키 · 인터넷이 없거나 무료 한도를 넘으면 설정 블록 값 그대로
 %   MATLAB system() 은 한글 인자를 못 넘기므로 지시문 · 결과를 임시 파일 (UTF-8) 로 주고받는다
 R = struct('ok', false, 'applied', struct());
 text = strtrim(char(text));
@@ -26,12 +26,14 @@ if isempty(text)
 end
 tmp = tempname;  fin = [tmp '_llm_in.txt'];  fout = [tmp '_llm_out.json'];
 fid = fopen(fin, 'w');  fwrite(fid, unicode2native(text, 'UTF-8'));  fclose(fid);
-cmd = sprintf('python3 ~/tp_tools/llm_mission.py --file %s --out %s --backend ollama:%s --prompt v3 --keep 0', ...
-              wslpath(fin), wslpath(fout), model);
+be = 'gemini';
+if ~isempty(model), be = ['gemini:' char(model)]; end
+cmd = sprintf('python3 ~/tp_tools/llm_mission.py --file %s --out %s --backend %s --prompt v3', ...
+              wslpath(fin), wslpath(fout), be);
 [st, o] = tp_wsl(cmd);
 if st ~= 0 || ~isfile(fout)
     warning('tp:llm', ['LLM 해석을 못 했다 — 설정 블록 값 그대로.\n' ...
-            '  AI=1 bash run_all.sh 로 띄웠는가 (~/tp_tools/llm_mission.py · Ollama)\n%s'], o);
+            '  AI=1 bash run_all.sh 로 띄웠는가 (~/tp_tools/llm_mission.py · Gemini 키 tools/ai/gemini.env)\n%s'], o);
     return
 end
 fid = fopen(fout, 'r');  raw = native2unicode(fread(fid, inf, '*uint8').', 'UTF-8');  fclose(fid);

@@ -14,7 +14,9 @@
 #     tools/rec_contacts 접촉 기록
 #     보기 창 둘          cam_view (카메라 인식) · avoid_view (회피기 지도) — 끄려면 CAM_VIEW=0 · AVOID_VIEW=0
 #
-#   가산 AI (F1 LLM · F2 VLM): AI=1 bash run_all.sh — 기본은 끔. 모델 받기는 bash tools/ai/setup_ai.sh (한 번)
+#   가산 AI (F1 LLM · F2 VLM): AI=1 bash run_all.sh — 기본은 끔. Gemini API 키 넣기는 bash tools/ai/setup_ai.sh (한 번)
+#   가산 음성 (F3): VOICE=1 bash run_all.sh — 음성 인식 서버를 띄움 (임무 지시는 LLM 이 읽으므로 보통 AI=1 VOICE=1).
+#     받기는 bash tools/ai/setup_stt.sh (한 번). MATLAB 에서 >> tp_voice 로 'TP 음성' 창
 #
 #   기록: WSL /tmp/tp_run/<시각>/  (노드 로그 · 접촉 contacts.csv · 판정 csv)
 #   설정: TP_WSL_DISTRO (기본 Ubuntu-22.04) · CAPSTONE_DIR (기본 ~/Capstone-Design) — tools/tp_env.sh
@@ -41,10 +43,15 @@ trap stop_all INT TERM HUP EXIT
 #  (Simulink Run → tp_init 이 부른다. MATLAB system() 은 한글 · 공백 경로를 못 넘기므로 ~/tp_tools 사본)
 tp_sh "$TP_PRE; bash \"$VRX/TP_vrx_lite/stop_vrx.sh\" >/dev/null 2>&1; mkdir -p ~/tp_tools \"$RUN\"; cp \"$W/tools/teleport_start.sh\" \"$W/tools/contacts_since.py\" ~/tp_tools/; sleep 4"
 
-#  가산 F1 · F2 (AI=1 일 때만) — Ollama 서버 · 모델 확인. 없어도 멈추지 않는다 (Simulink · 노드가 기존 방식으로 돎)
+#  가산 F1 · F2 (AI=1 일 때만) — Gemini API 키 확인. 없어도 멈추지 않는다 (Simulink · 노드가 기존 방식으로 돎)
 if [ "${AI:-0}" = "1" ]; then
   echo "가산 AI 켬 (AI=1) — LLM · VLM 준비"
   tp_sh "bash \"$W/tools/ai/ai_up.sh\" \"$RUN\""
+fi
+#  가산 F3 (VOICE=1 일 때만) — 음성 인식 서버. 없어도 멈추지 않는다 (설정 블록 · 재생 버튼은 그대로)
+if [ "${VOICE:-0}" = "1" ]; then
+  echo "가산 음성 켬 (VOICE=1) — 음성 인식 서버 준비"
+  tp_sh "bash \"$W/tools/ai/stt_up.sh\" \"$RUN\""
 fi
 
 #  가제보 — NVIDIA GPU 가 보이면 d3d12 로 그 GPU 를 쓴다 (없으면 강의 기본값)

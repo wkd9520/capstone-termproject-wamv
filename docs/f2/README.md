@@ -2,6 +2,31 @@
 
 요구조건 4-F2: 표식 · 부표를 VLM 이 판정. **OpenCV 규칙 기반과의 정확도 비교표** 필수.
 
+## 0. 2026-12-15 — VLM 을 Gemini API 로 바꿈 (지금 주행)
+
+로컬 Ollama `qwen2.5vl:7b` 대신 **Gemini API `gemini-3.5-flash-lite`** (무료 등급) 에 카메라 화면 (640 × 360 JPEG) 을 보낸다.
+- **까닭:** 아래 3-1 절의 문제 — VLM 이 가제보와 GPU 를 나눠 써 3 배 느려지고, 그 판에 Simulink 가 GPS 를 잃음 — 의 뿌리가 로컬 GPU 였다. API 는 이 컴퓨터의 GPU · CPU 를 쓰지 않는다.
+- **답 꼴:** 표식마다 색 · 모양 · `box_2d` [ymin, xmin, ymax, xmax] (0 ~ 1000 정규화) → 픽셀로 바꿔 방위 · 고각 (`vlm_judge.to_pixels`).
+- **안전 동작은 같다:** 키 · 인터넷이 없거나 무료 한도 (429) · 10 s 초과 · 깨진 JSON 이면 **그 화면을 OpenCV 로 판정**. 한 판에 API 는 많아야 12 번 (`--max-calls`, 보통 2 ~ 4 번에 확정).
+
+| 판정기 (가제보 화면 80 장, 1 판) | **도크 표식 찾음** | 색 맞음 | 모양 맞음 | 방위 차이 평균 | **거짓 양성** | 탐색 부표 색 | 한 장 시간 |
+|---|---|---|---|---|---|---|---|
+| OpenCV (지금 노드) | 98 / 142 (69 %) | 88 % | 70 % | 0.30° | 50 | **29 / 32 (91 %)** | 0.00 s |
+| **Gemini 3.5 Flash-Lite (씀)** | **133 / 142 (94 %)** | 94 % | **100 %** | 0.40° | **7** | 27 / 32 (84 %) | 2.7 s (10 장 따로 잼: 1.4 ~ 4.5 s) |
+| (참고) Ollama qwen2.5vl:7b | 129 / 142 (91 %) | 91 % | 99 % | 0.41° | 7 | 25 / 32 (78 %) | 1.8 s (가제보와 같이: 5.4 s) |
+
+- **표식:** Gemini 가 셋 중 가장 낫다 (69 → 94 %, 거짓 양성 50 → 7). 모양은 142 개 모두 맞았다. 틀린 9 개는 색이다.
+- **부표 색:** 여전히 **OpenCV 가 낫다** (91 % 대 84 %) → 주행에서 부표는 OpenCV 그대로.
+- **한 장 시간:** 비교표 판은 API 호출 사이에 4 s 씩 쉬어 (무료 등급 분당 한도) 한 장 8.15 s 로 찍혔다 — 쉰 시간까지 센 값이라 버리고, 도크 화면 10 장을 따로 쟀다 (`vlm_eval.py` 는 이제 쉰 시간을 뺀다). 주행 제한 10 s 안이다.
+- **가제보 전 구간 (Gemini) 한 판** (F3 음성 판과 함께, 2026-12-15): 모드 2 에서 3 번 물어 3 번 모두 VLM 이 답함 (2.3 · 3.0 · 2.3 s, OpenCV 대체 0) → 베이 2 확정 (t = 56.6 s) · 유효 완주 · 접촉 0 · k 1.023 ([`docs/f3/runs/1_mission`](../f3/runs/1_mission)). 아래 3 절은 Ollama 때 판이다.
+- **선수 돌림 보정 (2026-12-15):** VLM 답은 2 ~ 8 s 전 화면의 방위다. 그동안 배는 WP1 에서 선수를 표식 쪽으로 돌린다 (`wp1_aim`). 그대로 내면 DockSel 이 *지금 선수각 + 옛 방위* 로 베이 동쪽 좌표를 계산해 어긋난다 — 베이 허용 3 m 는 WP1 거리에서 약 7° 이고, 답이 8 s 걸리고 503 이 두 번 난 시험 판에서는 화면으로 어림해 그 사이 약 13° 돌았다.
+  → `vlm_judge` 가 찍을 때 IMU 선수각 (ENU 요) 을 들고 있다가 낼 때 **방위 = 사진 방위 + (요_지금 − 요_찍을 때)** 로 고친다. 이어 보기 (`--tol`) 도 선수와 상관없는 방위 (사진 방위 − 찍을 때 요) 끼리 견준다. `vlm.csv` 끝 칸 `turn_deg` = 답을 기다리는 동안 돈 각.
+  → 카메라 창의 VLM 상자도 같은 각만큼 옮기고 (`u' = cx + fx tan(atan((u − cx)/fx) + Δ요)`), 남는 어긋남은 지금 화면의 같은 색 OpenCV 표식에 붙여 그린다. 전에는 상자가 VLM 이 본 옛 자리에 남아 표식에서 비껴 보였다 (녹화 판에서 "버벅임" 으로 보인 것). 배가 늦어진 것은 아니었다 — WP1 대기는 AI 끈 판과 같았다.
+  → 가제보 한 판 (도킹까지, [`runs/gemini_heading_fix`](runs/gemini_heading_fix)): VLM 2.41 · 2.73 s (돈 각 2.1° · 0.65°) → t = 64.8 s 베이 3 확정 (지정 빨강 삼각형, 맞음) · 낸 방위가 배가 도는 대로 +22.0° → +16.8° 로 따라감 · 도킹 성공 (여유 1.55 m, 옆걸음 0.06 m/s) · k 1.024. 이 판은 답이 빨라 보정 폭이 작았다. 상자를 OpenCV 표식에 붙이는 것은 그 뒤에 넣어 정지 화면 시험으로만 봤다.
+- 원자료: `docs/f2/eval/gemini_gemini-3.5-flash-lite_r1.jsonl` (화면마다 원출력) · `opencv_gemini_r1.jsonl` · `summary_gemini_r1.md`
+
+아래 1 ~ 5 절은 **로컬 Ollama 때의 기록**이다 (12-05 ~ 12-08). 토픽 · 확정 규칙 · 카메라 창 표시는 그대로 쓰인다 (모델 예열 · 내림 · 스레드 · 부하 측정은 이제 해당 없음).
+
 ## 1. 무엇을 하나
 
 **도킹 베이를 고르는 순간**에 쓴다. 해당 모드는 2 HoldWP1 · 3 ToDock 이다. 이때 도크 표식의 색 · 모양을 VLM 이 판정한다.
@@ -76,7 +101,7 @@ placard_judge.py --quiet-modes 2,3   (그 두 모드에서는 OpenCV 노드가 �
 - **VLM 이 너무 늦었다:** 4 ~ 10 s 걸려 OpenCV 로 넘어갔다.
 - **Simulink 가 GPS 를 잃었다:** k 1.11 ~ 1.90 이었고, 완주하지 못했다.
 
-그래서 가제보와 VLM 을 같이 돌리며 단계마다 쟀다 (`tools/ai/vlm_load_test.py` → `docs/f2/load_test.csv`, 2 s 간격).
+그래서 가제보와 VLM 을 같이 돌리며 단계마다 쟀다 (`tools/ai/vlm_load_test.py` — Gemini 로 바꾸며 지움, 커밋 f556c66 → `docs/f2/load_test.csv`, 2 s 간격).
 
 | 단계 | 가제보 RTF | GPS (WSL 수신) | GPU 사용률 · 메모리 | WSL CPU 부하 | VLM 한 장 |
 |---|---|---|---|---|---|
@@ -107,16 +132,16 @@ placard_judge.py --quiet-modes 2,3   (그 두 모드에서는 OpenCV 노드가 �
 ## 4. 다시 돌리기
 
 ```bash
-bash tools/ai/setup_ai.sh                 # 한 번 — Ollama v0.40.21 · qwen2.5vl:7b (ID 5ced39dfa4ba) 고정
-AI=1 bash run_all.sh                      # vlm_judge 가 뜸 (모델 예열) · placard_judge 는 모드 2 · 3 에서 쉼
-#  MATLAB: TP_vrx Run (설정 블록 'LLM 임무 지시' 는 끈 채로)
-#  비교표 (WSL, Ollama 서버 떠 있을 때):
-python3 tools/ai/vlm_eval.py docs/f2/dataset --backends opencv,ollama:qwen2.5vl:7b --size big --out results/f2_eval
+bash tools/ai/setup_ai.sh                 # 한 번 — Gemini API 키 확인 (tools/ai/gemini.env, .gitignore)
+AI=1 bash run_all.sh                      # vlm_judge 가 뜸 · placard_judge 는 모드 2 · 3 에서 쉼
+#  MATLAB: TP_vrx Run
+#  비교표 (WSL — 80 장이면 API 약 110 번, --gap 은 무료 등급 분당 한도):
+python3 tools/ai/vlm_eval.py docs/f2/dataset --backends opencv,gemini:gemini-3.5-flash-lite --gap 4 --tag _r1 --out results/f2_eval
+#  (Ollama 때 기록은 커밋 f556c66 에서: --backends opencv,ollama:qwen2.5vl:7b --size big)
 #  데이터셋 다시 찍기 (가제보 띄운 뒤): python3 tools/ai/vlm_capture.py OUT --sets 0,1,2,3
 ```
 
-- **GPU:** 12 GB 가 필요하다 (가제보 약 2.5 GB + VLM 약 6 GB).
-- **GPU 를 쓰는 다른 프로그램:** 주행 중에는 끈다. 게임 · 영상 등을 같이 돌리면 VLM 이 늦어져 OpenCV 로 넘어간다.
+- **인터넷 · 키:** 필요하다. 없으면 OpenCV 로 돈다 (기본 임무와 같음). GPU 는 VLM 에 쓰지 않는다.
 
 ## 5. VLM 이 일하는 것을 카메라 창에서 보기 (2026-12-08)
 
@@ -127,7 +152,7 @@ python3 tools/ai/vlm_eval.py docs/f2/dataset --backends opencv,ollama:qwen2.5vl:
 |---|---|
 | 셋째 줄 (자홍) `VLM qwen2.5vl:7b: loading / ready` | 모델을 GPU 에 올리는 중 · 올림 (WP1 까지 기다림) |
 | 자홍 테두리 깜빡임 + 표식 띠를 훑는 자홍 줄 · `ANALYZING #n 2.0s (seen 1/2)` | VLM 에 지금 묻는 중 · 몇 번째 · 몇 초째 · 같은 표식을 몇 번 이어 봤나 |
-| 자홍 꺾쇠 상자 · `VLM` / `VLM TARGET` + 색 모양 | VLM 이 돌려준 bbox 그대로 (OpenCV 상자는 회색 `cv` 로 가늘게) |
+| 자홍 꺾쇠 상자 · `VLM` / `VLM TARGET` + 색 모양 | VLM 이 돌려준 표식 (OpenCV 상자는 회색 `cv` 로 가늘게). 2026-12-15 부터 찍은 뒤 배가 돈 만큼 옮기고 같은 색 OpenCV 표식에 붙여 그림 (0 절) |
 | 초록 테두리 · `CONFIRMED GREEN CIR −15.1deg (2/2, 1.82s) -> bay pick` | VLM 이 베이를 확정 — 모델 내림 |
 | `/tp/dock/placard: MATCH … (from VLM)` | Simulink 가 받는 판정이 VLM 에서 옴 |
 | 주황 `VLM off` · 자홍 `no answer -> OpenCV fallback` | VLM 을 못 씀 · 그 화면만 OpenCV 가 판정 |

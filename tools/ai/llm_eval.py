@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """llm_eval.py — F1 비교표: 시험 지시문을 백엔드마다 해석해 정답과 대조.
 
-  python3 tools/ai/llm_eval.py [--backends rule,ollama:qwen2.5:7b] [--prompt v1|v2] [--set main|holdout]
-                               [--repeat 3] [--out results/f1_eval]
+  python3 tools/ai/llm_eval.py [--backends rule,gemini:gemini-2.5-flash-lite] [--prompt v1|v2|v3] [--set main|holdout]
+                               [--repeat 3] [--gap 4] [--out results/f1_eval]
+  (2026-12-15 LLM 을 로컬 Ollama 에서 Gemini API 로. --gap: API 호출 사이 쉬는 [s] — 무료 등급 분당 한도.
+   API 실패 (429 등) 는 '설정 블록 값 유지' 로 해석되어 틀림으로 셈 — 표의 'API 실패' 칸에 따로 적음)
   → OUT/<set>_<backend>_<prompt>_r<k>.jsonl (프롬프트–출력 로그, 판마다) · OUT/summary_<set>_<prompt>.md (비교표)
 
   LLM 은 temperature 0 · seed 0 이어도 GPU 에서는 판마다 조금 달라질 수 있다 (2026-12-07: 같은 설정 28 · 28 · 27 / 30).
@@ -13,6 +15,7 @@ import argparse
 import json
 import os
 import sys
+import time
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -36,13 +39,16 @@ def wrong_target(case, v):
     return v['dock_color'] is not None and [v['dock_color'], v['dock_shape']] != case['expect']['dock']
 
 
-def one_pass(cases, be, prompt, log):
+def one_pass(cases, be, prompt, log, gap=0.0):
     if os.path.exists(log):
         os.remove(log)
     n = Counter()
     secs, miss = [], []
     for c in cases:
+        if gap and be != 'rule':
+            time.sleep(gap)
         v = interpret(c['text'], be, log, prompt)
+        n['api_err'] += bool(v['record']['error'])
         ok = score(c, v)
         secs.append(v['sec'])
         for k in ('dock', 'search_dir', 'start_seg'):
@@ -71,6 +77,7 @@ def main():
     ap.add_argument('--prompt', default='v1')
     ap.add_argument('--set', default='main', choices=['main', 'holdout'])
     ap.add_argument('--repeat', type=int, default=3)
+    ap.add_argument('--gap', type=float, default=0.0)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     fn = 'llm_testset.json' if a.set == 'main' else 'llm_testset_holdout.json'
@@ -80,7 +87,7 @@ def main():
     for be in a.backends.split(','):
         tag = be.replace(':', '_').replace('/', '_') + ('' if be == 'rule' else '_' + a.prompt)
         R = 1 if be == 'rule' else a.repeat
-        runs = [one_pass(cases, be, a.prompt, os.path.join(a.out, f'{a.set}_{tag}_r{k + 1}.jsonl')) for k in range(R)]
+        runs = [one_pass(cases, be, a.prompt, os.path.join(a.out, f'{a.set}_{tag}_r{k + 1}.jsonl'), a.gap) for k in range(R)]
         name = be if be == 'rule' else f'{be} 프롬프트 {a.prompt}'
         rows.append((name, R, runs))
         for n, s, miss in runs:
@@ -89,14 +96,14 @@ def main():
     with open(summ, 'w', encoding='utf-8') as f:
         f.write(f'시험 세트 {a.set} ({N} 문장) — LLM 은 {a.repeat} 판 평균 (최소 ~ 최대), 규칙 파서는 1 판\n\n')
         f.write('| 백엔드 | 판 | 도킹 표식 | 탐색 방향 | 시작 구간 | 경고 (해야 할 때) | **완전 일치** | 엉뚱한 표식을 목표로 (위험) '
-                '| 평균 시간 [s] | 틀린 번호 (판 수) |\n|---|---|---|---|---|---|---|---|---|---|\n')
+                '| 평균 시간 [s] | API 실패 | 틀린 번호 (판 수) |\n|---|---|---|---|---|---|---|---|---|---|---|\n')
         for name, R, runs in rows:
             col = lambda k: mm([r[0][k] for r in runs])
             cnt = Counter(i for r in runs for i in r[2])
             miss = ', '.join(f'{i}' + (f' ({c})' if R > 1 else '') for i, c in sorted(cnt.items())) or '-'
             f.write(f"| {name} | {R} | {col('dock')}/{N} | {col('search_dir')}/{N} | {col('start_seg')}/{N} | "
                     f"{col('warn')}/{runs[0][0]['warn_n']} | **{col('all')}/{N}** | {col('wrong')} | "
-                    f"{sum(r[1] for r in runs) / R:.2f} | {miss} |\n")
+                    f"{sum(r[1] for r in runs) / R:.2f} | {col('api_err')} | {miss} |\n")
     print(open(summ, encoding='utf-8').read())
 
 

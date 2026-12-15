@@ -17,6 +17,7 @@ OpenCV 글꼴에 한글이 없어 화면 글은 영문이다.
 """
 import argparse
 import json
+import math
 import os
 import sys
 import time
@@ -27,7 +28,7 @@ import rclpy
 from cv_bridge import CvBridge
 from geometry_msgs.msg import Point
 from rclpy.node import Node
-from sensor_msgs.msg import CameraInfo, Image
+from sensor_msgs.msg import CameraInfo, Image, Imu
 from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy
 from std_msgs.msg import Int32, String
 
@@ -47,7 +48,16 @@ VLM_QOS = QoSProfile(reliability=ReliabilityPolicy.RELIABLE, history=HistoryPoli
                      durability=DurabilityPolicy.TRANSIENT_LOCAL)
 VLM_COL = (255, 0, 255)      # 자홍 — VLM 이 그린 것
 VLM_MODES = (2, 3)           # vlm_judge --modes 기본 (HoldWP1 · ToDock)
-VLM_HOLD = 8.0               # VLM 상자를 이만큼 [s] 남김 (VLM 은 1 ~ 3 s 전 화면을 봄 — 위치유지 중이라 거의 같은 자리)
+VLM_HOLD = 8.0               # VLM 상자를 받은 뒤 이만큼 [s] 남김
+#  2026-12-15: VLM 상자는 VLM 이 본 2 ~ 8 s 전 화면 자리인데, 그동안 배가 WP1 에서 선수를 돌려 (wp1_aim) 화면이 옆으로
+#  흐른다 — 상자가 표식에서 어긋난 채 남아 "버벅이는" 것처럼 보였다 (녹화 판). → 찍을 때 선수각 (vlm_judge 가 yaw_img 로
+#  보냄) 과 지금 선수각 (IMU) 의 차만큼 상자를 옮겨 그린다: u' = cx + fx tan(atan((u − cx)/fx) + Δ요). 그래도 남는 어긋남
+#  (위치유지 중 옆으로 밀림 · VLM 상자 자체 오차, 가제보에서 20 ~ 50 px) 은 지금 화면의 같은 색 OpenCV 표식에 붙여 없앤다. 보기만
+IMU = '/wamv/sensors/imu/imu/data'
+
+
+def quat_yaw(q):
+    return math.atan2(2.0 * (q.w * q.z + q.x * q.y), 1.0 - 2.0 * (q.y * q.y + q.z * q.z))
 
 
 def corner_box(img, x1, y1, x2, y2, col, th=2):
@@ -101,6 +111,9 @@ class CamView(Node):
         self.create_subscription(Point, sc.OUT, lambda m: setattr(self, 'blob', m), 10)
         self.vlm = None   # vlm_judge 의 마지막 상태 (AI=1 일 때만 옴)
         self.vlm_box = None   # 마지막으로 상자를 낸 상태 (asking 동안에도 앞 상자를 남김)
+        self.yaw = None       # 지금 선수각 (ENU 요) — VLM 상자를 지금 화면에 맞춰 옮길 때
+        self.vlm_rx = 0.0     # 마지막 VLM 상자를 받은 시각
+        self.create_subscription(Imu, IMU, lambda m: setattr(self, 'yaw', quat_yaw(m.orientation)), q)
         self.create_subscription(String, VLM_VIEW, self.on_vlm, VLM_QOS)
         self.create_timer(1.0 / a.rate, self.tick)
         cv2.namedWindow(WIN, cv2.WINDOW_NORMAL)
@@ -117,6 +130,7 @@ class CamView(Node):
         self.vlm = d
         if 'items' in d:
             self.vlm_box = d
+            self.vlm_rx = time.time()
 
     def on_target(self, m):
         c, s = divmod(int(m.data), 10)
@@ -161,7 +175,8 @@ class CamView(Node):
             label(img, tag, x, y + bh + 16, BGR[ko], 0.45)
 
         #  도킹 표식 — placard_judge 와 같은 찾기, 지정 표식은 굵게
-        for b in pj.find_placards(bgr, self.pa):
+        cvs = pj.find_placards(bgr, self.pa)
+        for b in cvs:
             if vlm_on:      # 판정은 VLM 이 냄 — OpenCV 상자는 참고로만 가늘게
                 x, y, bw, bh = b['x'], b['y'], b['w'], b['h']
                 cv2.rectangle(img, (x, y), (x + bw, y + bh), (160, 160, 160), 1)
@@ -180,9 +195,21 @@ class CamView(Node):
         if V is not None:
             st = V.get('state', '-')
             B = self.vlm_box
-            if B is not None and now - B.get('t_img', 0) < VLM_HOLD and self.mode in VLM_MODES:
+            if B is not None and now - self.vlm_rx < VLM_HOLD and self.mode in VLM_MODES:
+                dy = 0.0                                          # 찍은 뒤 배가 돈 각 [rad] (좌 +)
+                if B.get('yaw_img') is not None and self.yaw is not None:
+                    dy = math.atan2(math.sin(self.yaw - B['yaw_img']), math.cos(self.yaw - B['yaw_img']))
+                mv = lambda u: cx + fx * math.tan(max(-1.4, min(1.4, math.atan2(u - cx, fx) + dy)))  # noqa: E731
                 for it in B.get('items', []):
                     x1, y1, x2, y2 = it['box']
+                    x1, x2 = mv(x1), mv(x2)
+                    #  지금 화면에서 OpenCV 가 찾은 같은 색 표식이 가까이 (120 px) 있으면 그 자리에 맞춰 그림 (선수 보정 뒤 남은 어긋남)
+                    near = [c for c in cvs if c['색'] == it['color'] and abs(c['x'] + c['w'] / 2 - (x1 + x2) / 2) < 120]
+                    if near:
+                        c = min(near, key=lambda c: abs(c['x'] + c['w'] / 2 - (x1 + x2) / 2))
+                        x1, y1, x2, y2 = c['x'], c['y'], c['x'] + c['w'], c['y'] + c['h']
+                    if x2 < 0 or x1 > w:                          # 화면 밖으로 돌아 나감
+                        continue
                     hit = it.get('hit')
                     corner_box(img, x1 - 4, y1 - 4, x2 + 4, y2 + 4, VLM_COL, 3 if hit else 2)
                     label(img, 'VLM TARGET' if hit else 'VLM', int(x1) - 4, int(y1) - 10, VLM_COL,
